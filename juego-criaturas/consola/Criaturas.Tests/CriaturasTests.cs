@@ -1,0 +1,132 @@
+using Criaturas.Core;
+
+namespace Criaturas.Tests;
+
+// Random con NextDouble fijo: hace que daño, captura y huida sean exactos.
+internal class AzarFijo(double valor) : Random
+{
+    public override double NextDouble() => valor;
+}
+
+public class TablaTiposTests
+{
+    [Theory]
+    [InlineData(Tipo.Fuego, Tipo.Planta, 2.0)]
+    [InlineData(Tipo.Planta, Tipo.Agua, 2.0)]
+    [InlineData(Tipo.Agua, Tipo.Fuego, 2.0)]
+    [InlineData(Tipo.Fuego, Tipo.Agua, 0.5)]
+    [InlineData(Tipo.Fuego, Tipo.Fuego, 0.5)]
+    [InlineData(Tipo.Normal, Tipo.Fuego, 1.0)]
+    [InlineData(Tipo.Agua, Tipo.Normal, 1.0)]
+    public void Efectividad_SigueElTriangulo(Tipo ataque, Tipo defensor, double esperado)
+    {
+        Assert.Equal(esperado, TablaTipos.Efectividad(ataque, defensor));
+    }
+}
+
+public class FormulasTests
+{
+    [Fact]
+    public void Dano_MuyEficaz_EjemploDelGdd()
+    {
+        var ascuin = new Criatura(Catalogo.Ascuin, 5);
+        var brotel = new Criatura(Catalogo.Brotel, 5);
+
+        // base = 40 * 17 / 16 / 5 + 1 = 9,5 -> x2 = 19 -> x0,85 = 16,15 -> 16
+        Assert.Equal(16, Formulas.CalcularDano(ascuin, Catalogo.Tizon, brotel, new AzarFijo(0)));
+    }
+
+    [Fact]
+    public void Dano_PocoEficaz()
+    {
+        var ascuin = new Criatura(Catalogo.Ascuin, 5);
+        var gotin = new Criatura(Catalogo.Gotin, 5);
+
+        // base = 40 * 17 / 15 / 5 + 1 = 10,07 -> x0,5 -> x0,85 = 4,28 -> 4
+        Assert.Equal(4, Formulas.CalcularDano(ascuin, Catalogo.Tizon, gotin, new AzarFijo(0)));
+    }
+
+    [Fact]
+    public void Captura_VidaLlena15_Debilitada90()
+    {
+        var brotel = new Criatura(Catalogo.Brotel, 5);
+        Assert.Equal(0.15, Formulas.ProbabilidadCaptura(brotel), 3);
+
+        brotel.RecibirDano(brotel.VidaMax);
+        Assert.Equal(0.90, Formulas.ProbabilidadCaptura(brotel), 3);
+    }
+}
+
+public class CombateTests
+{
+    [Fact]
+    public void LaMasRapidaAtacaPrimero_YLaIaEligeSuMejorAtaque()
+    {
+        var equipo = new List<Criatura> { new(Catalogo.Musgon, 5) };    // velocidad 11
+        var combate = new Combate(equipo, new Criatura(Catalogo.Pelusin, 5), new AzarFijo(0)); // velocidad 19
+
+        var log = combate.UsarAtaque(0);
+
+        Assert.Equal("Pelusín usa Zarpazo.", log[0]);
+    }
+
+    [Fact]
+    public void Capsula_ConSuerte_CapturaYAnadeAlEquipo()
+    {
+        var equipo = new List<Criatura> { new(Catalogo.Ascuin, 5) };
+        var combate = new Combate(equipo, new Criatura(Catalogo.Gotin, 3), new AzarFijo(0));
+
+        combate.LanzarCapsula();
+
+        Assert.Equal(EstadoCombate.Captura, combate.Estado);
+        Assert.Equal(2, equipo.Count);
+    }
+
+    [Fact]
+    public void Capsula_FallaConVidaLlena_YElSalvajeContraataca()
+    {
+        var equipo = new List<Criatura> { new(Catalogo.Ascuin, 5) };
+        var combate = new Combate(equipo, new Criatura(Catalogo.Gotin, 3), new AzarFijo(0.99));
+
+        var log = combate.LanzarCapsula();
+
+        Assert.Equal(EstadoCombate.EnCurso, combate.Estado);
+        Assert.Contains("Gotín usa Salpicón.", log);
+        Assert.Single(equipo);
+    }
+
+    [Fact]
+    public void SiSeDebilitaLaActiva_SaleLaSiguiente_YNoAtacaEseTurno()
+    {
+        var equipo = new List<Criatura> { new(Catalogo.Brotel, 1), new(Catalogo.Gotin, 5) };
+        var combate = new Combate(equipo, new Criatura(Catalogo.Llamaron, 20), new AzarFijo(0));
+
+        var log = combate.UsarAtaque(0);
+
+        Assert.Contains("¡Adelante, Gotín!", log);
+        Assert.DoesNotContain(log, linea => linea.StartsWith("Gotín usa"));
+        Assert.Equal(EstadoCombate.EnCurso, combate.Estado);
+    }
+
+    [Fact]
+    public void SinCriaturasEnPie_Derrota()
+    {
+        var equipo = new List<Criatura> { new(Catalogo.Brotel, 1) };
+        var combate = new Combate(equipo, new Criatura(Catalogo.Llamaron, 20), new AzarFijo(0));
+
+        combate.UsarAtaque(0);
+
+        Assert.Equal(EstadoCombate.Derrota, combate.Estado);
+    }
+
+    [Fact]
+    public void Huir_SiEresMasRapido_SiempreFunciona()
+    {
+        var equipo = new List<Criatura> { new(Catalogo.Pelusin, 5) };
+        var combate = new Combate(equipo, new Criatura(Catalogo.Musgon, 5), new AzarFijo(0.99));
+
+        combate.Huir();
+
+        Assert.Equal(EstadoCombate.Huida, combate.Estado);
+    }
+}
