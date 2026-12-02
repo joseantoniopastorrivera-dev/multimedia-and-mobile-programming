@@ -21,6 +21,7 @@ public class Juego(Random azar)
 
     private readonly List<Criatura> equipo = [];
     private int x = 2, y = 1;
+    private string aviso = "";   // se muestra debajo del mapa; si se imprimiera antes, Console.Clear lo borraría
 
     public void Jugar()
     {
@@ -37,8 +38,10 @@ public class Juego(Random azar)
 
             foreach (char paso in linea)
             {
-                if (!Mover(paso)) continue;
-                if (Mapa[y][x] == 'C') Curar();
+                if (char.IsWhiteSpace(paso)) continue;
+                if ("wasd".IndexOf(paso) < 0) { aviso = $"'{paso}' no es un movimiento: usa w, a, s o d."; break; }
+                if (!Mover(paso)) { aviso = "Hay un muro."; break; }
+                if (Mapa[y][x] == 'C') { Curar(); aviso = "Tu equipo se ha recuperado por completo."; }
                 if (Mapa[y][x] == '"' && azar.NextDouble() < ProbabilidadEncuentro)
                 {
                     if (!Combatir()) return;
@@ -71,10 +74,9 @@ public class Juego(Random azar)
             'w' => (x, y - 1),
             's' => (x, y + 1),
             'a' => (x - 1, y),
-            'd' => (x + 1, y),
-            _ => (x, y)
+            _ => (x + 1, y)   // 'd': Jugar ya ha descartado cualquier otra tecla
         };
-        if ((nx, ny) == (x, y) || Mapa[ny][nx] == '#') return false;
+        if (Mapa[ny][nx] == '#') return false;
         (x, y) = (nx, ny);
         return true;
     }
@@ -113,7 +115,7 @@ public class Juego(Random azar)
         if (combate.Estado == EstadoCombate.Victoria) Console.WriteLine("¡Has ganado el combate!");
         if (combate.Estado == EstadoCombate.Derrota)
         {
-            Console.WriteLine("Todo tu equipo está debilitado... Te despiertas en el centro.");
+            Console.WriteLine("Todo tu equipo está debilitado... Te despiertas en el centro, con el equipo curado.");
             (x, y) = (2, 1);
             Curar();
         }
@@ -121,11 +123,7 @@ public class Juego(Random azar)
         return true;
     }
 
-    private void Curar()
-    {
-        equipo.ForEach(c => c.Curar());
-        Console.WriteLine("Tu equipo se ha recuperado por completo.");
-    }
+    private void Curar() => equipo.ForEach(c => c.Curar());
 
     private void Dibujar()
     {
@@ -137,6 +135,8 @@ public class Juego(Random azar)
             if (fila == y) celdas[x] = '@';
             Console.WriteLine("  " + new string(celdas));
         }
+        if (aviso != "") Console.WriteLine("  " + aviso);
+        aviso = "";
     }
 
     private void MostrarEquipo()
