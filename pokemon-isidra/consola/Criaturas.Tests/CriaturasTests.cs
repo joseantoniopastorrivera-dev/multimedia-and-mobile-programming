@@ -67,7 +67,7 @@ public class CombateTests
 
         var log = combate.UsarAtaque(0);
 
-        Assert.Equal("Pelusín usa Zarpazo.", log[0]);
+        Assert.Equal("Pelusín salvaje usa Zarpazo.", log[0]);
     }
 
     [Fact]
@@ -91,7 +91,7 @@ public class CombateTests
         var log = combate.LanzarCapsula();
 
         Assert.Equal(EstadoCombate.EnCurso, combate.Estado);
-        Assert.Contains("Gotín usa Salpicón.", log);
+        Assert.Contains("Gotín salvaje usa Salpicón.", log);
         Assert.Single(equipo);
     }
 
