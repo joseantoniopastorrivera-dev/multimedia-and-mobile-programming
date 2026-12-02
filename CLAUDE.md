@@ -23,10 +23,12 @@ Transición de Java a C# y desarrollo con Unity.
 ## Estructura
 - `transicion-java-csharp/01-conceptos-basicos-y-condicionales/`, `02-bucles/`, `03-juegos/03-juegos/` — proyectos de consola .NET (`.csproj`, `net10.0`).
 - `fichas-unity/` — fichas teóricas de Unity en PDF (`ficha-NN-tema.pdf`, 1ª evaluación) y `caso-practico/` con el `.unitypackage` que las ilustra.
+- `pokemon-isidra/` — juego de captura por turnos ambientado en el instituto (proyecto de grupo, por gusto). `docs/diseno-juego.md` es el GDD: tipos, personajes, ataques y fórmulas los decide el grupo, no los inventes. `consola/` tiene `Criaturas.Core` (lógica pura, `netstandard2.1` + C# 9 para copiarla a Unity), `Criaturas.Tests` (xUnit) y `Criaturas.Consola` (banco de pruebas, no es el juego final).
 - `proyectos-unity/` — examen de Unity de la 1ª evaluación: temario, chuleta (`apuntes-examen-unity`), guía paso a paso del editor, `plataformas/` (proyecto de clase y sus mejoras) y `examen-arboles/` (enunciado, scripts de la solución en `solucion/Scripts/` y guía de recuperación). Los `.unitypackage` del profe se quedan en local (`.gitignore`): traen sprites de terceros.
 
 ## Compilar y ejecutar
 - Consola: `dotnet run --project "transicion-java-csharp/02-bucles"` (cambia la carpeta).
+- Pokémon Isidra: `dotnet test pokemon-isidra/consola/Criaturas.Tests` y `dotnet run --project pokemon-isidra/consola/Criaturas.Consola -- 42` (semilla opcional).
 - Unity: editor 6000.0.83f1 desde Unity Hub. El caso práctico se importa en un proyecto con *Assets → Import Package → Custom Package*.
 
 ## Karpathy guidelines

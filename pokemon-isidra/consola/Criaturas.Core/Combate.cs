@@ -107,19 +107,22 @@ namespace Criaturas.Core
 
         private double Valor(Ataque ataque) => ataque.Potencia * TablaTipos.Efectividad(ataque.Tipo, Activa.Tipo);
 
+        // "Gotín salvaje" frente a "Gotín": distingue al rival si las dos son de la misma especie.
+        private string Etiqueta(Criatura c) => c == Salvaje ? c.Nombre + " salvaje" : c.Nombre;
+
         private void Golpear(Criatura atacante, Ataque ataque, Criatura defensor, List<string> log)
         {
             int dano = Formulas.CalcularDano(atacante, ataque, defensor, azar);
             defensor.RecibirDano(dano);
 
-            log.Add($"{atacante.Nombre} usa {ataque.Nombre}.");
+            log.Add($"{Etiqueta(atacante)} usa {ataque.Nombre}.");
             double efectividad = TablaTipos.Efectividad(ataque.Tipo, defensor.Tipo);
             if (efectividad > 1) log.Add("¡Es muy eficaz!");
             if (efectividad < 1) log.Add("No es muy eficaz...");
-            log.Add($"{defensor.Nombre} pierde {dano} PV.");
+            log.Add($"{Etiqueta(defensor)} pierde {dano} PV.");
 
             if (!defensor.EstaDebilitada) return;
-            log.Add($"{defensor.Nombre} se debilita.");
+            log.Add($"{Etiqueta(defensor)} se debilita.");
 
             if (defensor == Salvaje)
             {

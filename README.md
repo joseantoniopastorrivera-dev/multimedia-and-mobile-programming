@@ -32,6 +32,18 @@
 </details>
 
 <details>
+<summary><b><code>pokemon-isidra/</code>: turn-based capture game set in the school (group project)</b></summary>
+
+| Folder | Contents |
+| --- | --- |
+| `docs/` | Game design document: types, characters, moves and formulas, decided by the group |
+| `consola/Criaturas.Core/` | Pure game logic in `netstandard2.1` and C# 9, ready to copy into Unity |
+| `consola/Criaturas.Tests/` | xUnit tests for type effectiveness, damage, capture and combat |
+| `consola/Criaturas.Consola/` | Console test bench with an ASCII map, encounters, combat and capture |
+
+</details>
+
+<details>
 <summary><b><code>fichas-unity/</code>: Unity theory sheets for the first term</b></summary>
 
 | Sheets | Topics |
