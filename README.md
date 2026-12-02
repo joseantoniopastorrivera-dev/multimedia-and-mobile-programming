@@ -1,38 +1,64 @@
-# 🎮 Programación Multimedia y Dispositivos Móviles (PMDM)
+<p align="center">
+  <img src="docs/assets/header.svg" alt="Multimedia and Mobile: PMDM, 2nd year of DAM, C# and Unity" width="100%">
+</p>
 
-C# programming, Unity game engine, multimedia systems, and interactive logic coursework for 2nd year of DAM (Desarrollo de Aplicaciones Multiplataforma) / Transición de Java a C#, ejercicios de programación en consola, lógica de control, desarrollo con Unity y sistemas multimedia del módulo de PMDM impartido en el IES Isidra de Guzmán.
+<p align="center"><b>Coursework for Multimedia and Mobile Programming (PMDM): from Java to C#, console logic and Unity.</b></p>
 
----
-
-## 🗂️ Estructura del Repositorio
-
-El repositorio se organiza de forma modular por bloques de práctica y contenidos del curso:
-
-* **`transicion-java-csharp/`**: Adaptación de Java a C# con ejercicios de consola (.NET):
-  * `01-conceptos-basicos-y-condicionales/`: tipos de datos, propiedades, métodos en PascalCase y condicionales.
-  * `02-bucles/`: estructuras de repetición y arrays.
-  * `03-juegos/`: juegos interactivos de consola (como *Piensa y Adivina*). Los enunciados de *Adivina y Piensa* y *Piensa y Adivina* están en `enunciados/`.
-* **`fichas-unity/`**: Fichas teóricas de Unity de la 1ª evaluación (PDF), numeradas del 1 al 14:
-  * `ficha-01` a `ficha-03`: entorno de Unity, espacio de trabajo y ventanas, y GameObject.
-  * `ficha-04` a `ficha-07`: `Vector2` y `Vector3`, `Transform`, nuevo Input System y el atributo `[SerializeField]`.
-  * `ficha-08` a `ficha-11`: `Instantiate`, prefabs, colisiones y triggers 2D, y `Destroy`.
-  * `ficha-12` a `ficha-14`: tiempo (`Time.deltaTime` y framerate), corrutinas y `Random`.
-  * `caso-practico/`: paquete de Unity (`.unitypackage`) con el caso práctico que ilustra las fichas.
+2nd year of DAM (Multiplatform Application Development), IES Isidra de Guzmán. The repository follows the practice blocks and contents of the course.
 
 ---
 
-## 📚 Bloques Temáticos Principales
+## Course blocks
 
-1. **Transición a C#**: Diferencias clave con Java, flujos de ejecución, uso de `Console`, propiedades automáticas y manejo de cadenas y colecciones (`List<T>`).
-2. **Algoritmia y Lógica**: Resolución de problemas mediante bucles, condicionales avanzados y funciones estructuradas.
-3. **Desarrollo en Unity**: Introducción al motor, GameObjects y `Transform`, Input System, prefabs e instanciación, colisiones, tiempo, corrutinas y scripting orientado a objetos en C#.
+| Block | Focus |
+| --- | --- |
+| Moving to C# | Key differences from Java, execution flow, `Console`, auto-implemented properties, strings and collections (`List<T>`) |
+| Algorithms and logic | Problem solving with loops, advanced conditionals and structured functions |
+| Unity development | The engine, GameObjects and `Transform`, the Input System, prefabs and instantiation, collisions, time, coroutines and object-oriented scripting in C# |
+
+---
+
+## Repository layout
+
+<details>
+<summary><b><code>transicion-java-csharp/</code>: console exercises in .NET</b></summary>
+
+| Folder | Contents |
+| --- | --- |
+| `01-conceptos-basicos-y-condicionales/` | Data types, properties, PascalCase methods and conditionals |
+| `02-bucles/` | Loops and arrays |
+| `03-juegos/` | Interactive console games such as *Piensa y Adivina*; the briefs for *Adivina y Piensa* and *Piensa y Adivina* are in `enunciados/` |
+
+</details>
+
+<details>
+<summary><b><code>fichas-unity/</code>: Unity theory sheets for the first term</b></summary>
+
+| Sheets | Topics |
+| --- | --- |
+| `ficha-01` to `ficha-03` | The Unity editor, workspace and windows, and the GameObject |
+| `ficha-04` to `ficha-07` | `Vector2` and `Vector3`, `Transform`, the new Input System and `[SerializeField]` |
+| `ficha-08` to `ficha-11` | `Instantiate`, prefabs, 2D collisions and triggers, and `Destroy` |
+| `ficha-12` to `ficha-14` | Time (`Time.deltaTime` and frame rate), coroutines and `Random` |
+| `caso-practico/` | Unity package (`.unitypackage`) with the case study that illustrates the sheets |
+
+</details>
 
 ---
 
-## 🛠️ Tecnologías y Herramientas
-* **Lenguaje**: C# (.NET / Visual Studio).
-* **Motor de Videojuegos / Multimedia**: Unity.
-* **Control de Versiones**: Git / GitHub.
+## Stack
+
+| Area | Tools |
+| --- | --- |
+| Language | C# (.NET, Visual Studio) |
+| Engine | Unity 6 |
 
 ---
-&copy; 2025-2026 José Antonio Pastor Rivera | IES Isidra de Guzmán (DAM)
+
+## Maintainer
+
+| | Name | GitHub | Role |
+| --- | --- | --- | --- |
+| <img src="https://github.com/joseantoniopastorrivera-dev.png?size=120" width="60" height="60" alt="José Antonio Pastor Rivera"> | **José Antonio Pastor Rivera** | [@joseantoniopastorrivera-dev](https://github.com/joseantoniopastorrivera-dev) | Student |
+
+&copy; 2025-2026 José Antonio Pastor Rivera, IES Isidra de Guzmán (DAM).

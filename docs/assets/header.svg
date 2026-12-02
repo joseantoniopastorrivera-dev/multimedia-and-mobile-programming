@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="t d">
+  <title id="t">Multimedia and Mobile</title>
+  <desc id="d">Header: Multimedia and Mobile, PMDM · 2nd year of DAM · C# and Unity. Pills: Java to C#, Console, Unity, Prefabs, Collisions.</desc>
+  <style>
+    .f { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  </style>
+  <rect width="1280" height="400" rx="28" fill="#fbfbfd"/>
+  <circle cx="1170" cy="70" r="16" fill="#4285F4"/>
+  <circle cx="1212" cy="70" r="16" fill="#EA4335"/>
+  <circle cx="1170" cy="112" r="16" fill="#FBBC04"/>
+  <circle cx="1212" cy="112" r="16" fill="#34A853"/>
+  <text x="64" y="150" class="f" font-size="87" font-weight="800" fill="#1f2328" letter-spacing="-2">Multimedia and Mobile</text>
+  <text x="68" y="205" class="f" font-size="30" font-weight="500" fill="#59636e">PMDM · 2nd year of DAM · C# and Unity</text>
+  <g class="f" text-anchor="middle">
+    <rect x="64" y="270" width="237" height="64" rx="32" fill="#4285F4"/>
+    <text x="182" y="313" font-size="30" font-weight="600" fill="#ffffff">Java to C#</text>
+    <rect x="329" y="270" width="188" height="64" rx="32" fill="#EA4335"/>
+    <text x="423" y="313" font-size="30" font-weight="600" fill="#ffffff">Console</text>
+    <rect x="544" y="270" width="154" height="64" rx="32" fill="#FBBC04"/>
+    <text x="622" y="313" font-size="30" font-weight="600" fill="#1f2328">Unity</text>
+    <rect x="727" y="270" width="188" height="64" rx="32" fill="#34A853"/>
+    <text x="821" y="313" font-size="30" font-weight="600" fill="#ffffff">Prefabs</text>
+    <rect x="942" y="270" width="237" height="64" rx="32" fill="#A142F4"/>
+    <text x="1061" y="313" font-size="30" font-weight="600" fill="#ffffff">Collisions</text>
+  </g>
+</svg>
