@@ -24,7 +24,7 @@ public class Juego(Random azar)
 
     public void Jugar()
     {
-        Console.WriteLine("=== BREZAL ===");
+        Console.WriteLine("=== POKÉMON ISIDRA ===");
         if (!ElegirInicial()) return;
 
         while (true)
