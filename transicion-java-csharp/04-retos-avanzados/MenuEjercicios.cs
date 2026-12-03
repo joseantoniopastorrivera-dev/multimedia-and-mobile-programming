@@ -7,6 +7,7 @@
 // Uso:  dotnet run            -> menú interactivo
 //       dotnet run -- 5       -> ejecuta solo el ejercicio 5
 //       dotnet run -- todos   -> ejecuta todos y devuelve 1 si alguna comprobación falla
+//       (con un ejercicio que no existe muestra un error y devuelve 2)
 
 using System.Reflection;
 
@@ -81,12 +82,16 @@ class MenuEjercicios
         // Modo sin menú: útil para probarlo todo de una vez
         if (args.Length > 0)
         {
-            foreach (var ejercicio in ejercicios)
+            var elegidos = ejercicios.FindAll(e => args[0] == "todos" || args[0] == e.Numero.ToString());
+            if (elegidos.Count == 0)
             {
-                if (args[0] == "todos" || args[0] == ejercicio.Numero.ToString())
-                {
-                    Lanzar(ejercicio);
-                }
+                // Sin esto, un número que no existe no ejecutaría nada y saldría "todo correcto"
+                Console.WriteLine($"{Rojo}ERROR: no existe el ejercicio \"{args[0]}\". Usa un número de la lista o \"todos\".{Reset}");
+                return 2;
+            }
+            foreach (var ejercicio in elegidos)
+            {
+                Lanzar(ejercicio);
             }
             Console.WriteLine(fallos == 0 ? $"\n{Verde}Todas las comprobaciones correctas{Reset}" : $"\n{Rojo}Comprobaciones fallidas: {fallos}{Reset}");
             return fallos == 0 ? 0 : 1;
