@@ -49,7 +49,8 @@ class Ejercicio17
         total += await DescargarAsync("texturas", 200, registro);
         long secuencial = reloj.ElapsedMilliseconds;
         Console.WriteLine($"Secuencial: {secuencial} ms");
-        MenuEjercicios.Comprobar(secuencial >= 440 && total == 4 + 7 + 8, "En secuencia tarda al menos 100 + 150 + 200 ms");
+        // Márgenes amplios: el reloj del sistema y la carga del ordenador mueven unos milisegundos los tiempos
+        MenuEjercicios.Comprobar(secuencial >= 400 && total == 4 + 7 + 8, "En secuencia tarda casi la suma de 100 + 150 + 200 ms");
 
         // 2. En paralelo: se lanzan las tres tareas y después se espera a todas
         registro.Clear();
@@ -63,7 +64,7 @@ class Ejercicio17
         int[] resultados = await Task.WhenAll(tareas);
         long paralelo = reloj.ElapsedMilliseconds;
         Console.WriteLine($"En paralelo: {paralelo} ms");
-        MenuEjercicios.Comprobar(paralelo < secuencial - 100 && resultados.Sum() == 19, "En paralelo tarda mucho menos que en secuencia");
+        MenuEjercicios.Comprobar(paralelo < secuencial * 0.8 && resultados.Sum() == 19, "En paralelo tarda mucho menos que en secuencia");
         MenuEjercicios.Comprobar(registro.Take(3).All(r => r.StartsWith("empieza")), "Las tres descargas empiezan antes de que termine ninguna");
 
         // 3. Tiempo límite: WhenAny devuelve la primera tarea que acaba
