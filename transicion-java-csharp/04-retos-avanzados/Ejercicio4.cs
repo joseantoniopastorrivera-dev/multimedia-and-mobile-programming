@@ -40,7 +40,8 @@ class Ejercicio4
         // InvariantCulture: el punto es siempre el separador decimal, aunque el sistema esté en español
         double a = double.Parse(partes[0], CultureInfo.InvariantCulture);
         double b = double.Parse(partes[2], CultureInfo.InvariantCulture);
-        if (!operaciones.TryGetValue(partes[1][0], out var operar))
+        // El operador tiene que ser un solo carácter: con partes[1][0], "**" se tomaría como '*'
+        if (partes[1].Length != 1 || !operaciones.TryGetValue(partes[1][0], out var operar))
         {
             throw new ArgumentException($"Operador desconocido: {partes[1]}");
         }
@@ -88,6 +89,17 @@ class Ejercicio4
             lanzo = true;
         }
         MenuEjercicios.Comprobar(lanzo, "Dividir entre cero lanza la excepción desde dentro de la lambda");
+
+        lanzo = false;
+        try
+        {
+            Evaluar("3 ** 4");
+        }
+        catch (ArgumentException)
+        {
+            lanzo = true;
+        }
+        MenuEjercicios.Comprobar(lanzo, "Un operador de más de un carácter se rechaza");
 
         Func<int, int> doble = x => x * 2;
         MenuEjercicios.Comprobar(AplicarVeces(doble, 3, 1) == 8, "Aplicar 'doble' 3 veces a 1 da 8");
