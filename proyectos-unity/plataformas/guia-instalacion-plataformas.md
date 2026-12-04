@@ -11,7 +11,7 @@ El profe subió un archivo base, `Plataformas 2026 11 18`, para trabajar en clas
 ### Contenido del paquete
 
 | Archivo | Qué es |
-|---|---|
+| --- | --- |
 | `Plataformas.inputactions` | Controles del juego (nuevo Input System, ficha 06) |
 | `Prefabs/Plataforma.prefab` | Plantilla de plataforma (ficha 09) |
 | `Scripts/Jugador.cs` | Script del personaje |
@@ -22,18 +22,24 @@ El profe subió un archivo base, `Plataformas 2026 11 18`, para trabajar en clas
 ## Pasos en el aula (Linux, usuario `alumno`)
 
 1. **Comprobar qué es el archivo:**
+
    ```bash
    cd ~/Descargas/unity_19_11_26
    tar -tf "Plataformas 2026 11 18" | head -20
    ```
+
 2. **Ponerle la extensión**, para que el selector de Unity lo muestre:
+
    ```bash
    mv "Plataformas 2026 11 18" "Plataformas-2026-11-18.unitypackage"
    ```
+
 3. **Localizar el editor en Hub.** Hub no lo detectaba. Lo buscamos con:
+
    ```bash
    ls ~/Unity/Hub/Editor /opt/unity* /opt/Unity* 2>/dev/null
    ```
+
    Está en `/opt/Unity-6000.0.83f1/Editor/`. En Hub, ve a *Instalaciones → Localizar* y elige el archivo **`Unity`**: es el ejecutable de 96,7 MiB, el del icono de «exclamación». No elijas `Unity_s.debug` ni los `.so`.
 4. **Licencia.** Ve a *Gestionar licencias → Añadir licencia → Obtener una licencia personal gratuita* y acepta como uso no profesional.
 5. **Crear el proyecto.** Ve a *Nuevo proyecto* con estos ajustes:
@@ -47,10 +53,12 @@ El profe subió un archivo base, `Plataformas 2026 11 18`, para trabajar en clas
 ## Cómo hacerlo en casa (Windows)
 
 **Antes de salir de clase, llévate el paquete.** El portátil de casa no tiene el archivo. Opciones:
+
 - Súbelo al repo en `proyectos-unity/plataformas/Plataformas-2026-11-18.unitypackage`, como se hizo con el del caso práctico de las fichas. Pesa 4 MiB y no es un binario generado, así que se puede subir.
 - Envíatelo por correo, o cópialo a Drive o a un USB.
 
 En casa:
+
 1. Abre Unity Hub. El editor 6000.0.83f1 ya está instalado y Hub lo detecta solo.
 2. Comprueba que tienes la licencia Personal activa (*Ajustes → Licencias*). Si no, haz lo mismo que en el paso 4.
 3. Crea el proyecto como en el paso 5: **Universal 2D**, 6000.0.83f1 y nombre `Plataformas`. Guárdalo **fuera del repo**, por ejemplo en `C:\Users\Usuario\UnityProjects\Plataformas`, o, si va dentro del repo, sin subir `Library/`, `Temp/`, `Logs/`, `obj/` ni `UserSettings/`. El `.gitignore` ya los excluye.

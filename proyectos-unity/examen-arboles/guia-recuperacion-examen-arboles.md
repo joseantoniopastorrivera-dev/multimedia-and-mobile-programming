@@ -12,7 +12,7 @@ Unity 6 (6000.0.83f1), plantilla **Universal 2D**, C#. Resuelve el examen de la 
 ## 1. El examen de un vistazo
 
 | Pts | Requisito | Dónde se resuelve |
-|---|---|---|
+| --- | --- | --- |
 | — | Game en Full-HD + importar paquete | §3 Fase A |
 | 0,5 | Escena como la imagen, profundidad con **z** | §4 |
 | 2 | Cesta con flechas, `Rigidbody2D` a 10 u/s, sin girar ni subir | §5 · `Jugador.cs` |
@@ -28,7 +28,7 @@ Unity 6 (6000.0.83f1), plantilla **Universal 2D**, C#. Resuelve el examen de la 
 
 ### Visión general: qué objeto hace qué
 
-```
+```text
 Main Camera (Size 6)          → encuadre: se ven x de -10,67 a 10,67
 Fondo (Square azul, z = 10)   → cielo, lo más lejano
 Suelo (Square verde, z = 5)   → hierba
@@ -41,6 +41,7 @@ Manzana (prefab)              → Rigidbody2D Dynamic (cae) · Collider Is Trigg
 ```
 
 **Decisiones que debes saber justificar:**
+
 - **Las manzanas caen con gravedad.** El enunciado no lo dice, pero salen arriba (y entre 2 y 5) y la cesta está abajo: si no cayeran, la cesta nunca podría cogerlas.
 - **La manzana es trigger.** Así no empuja a nadie: la cesta y los pájaros solo «notan» que la tocan (`OnTriggerEnter2D`) y la destruyen.
 - **La cesta usa `linearVelocity` y el pájaro `transform.position`.** Lo pide así el enunciado: uno por física y otro moviendo el Transform a mano con `Time.deltaTime`.
@@ -49,7 +50,7 @@ Manzana (prefab)              → Rigidbody2D Dynamic (cae) · Collider Is Trigg
 ## 2. Plan de las 3 horas
 
 | Tiempo | Qué | Puntos que aseguras |
-|---|---|---|
+| --- | --- | --- |
 | 0:00–0:20 | Fase A: proyecto, Game Full-HD, importar, carpetas, cámara, tags | base |
 | 0:20–0:45 | Escena con z (§4) | 0,5 |
 | 0:45–1:15 | Cesta + Input Actions + límites (§5–6) | 2,5 |
@@ -76,7 +77,7 @@ Regla: **a las 2:40 dejas de programar** y exportas, aunque falte algo. Un packa
 Todos vienen a **100 Pixels Per Unit**, así que salen con tamaños muy distintos: la cesta mide 7,2 unidades, el árbol 12,8, la manzana 5,12 y el pájaro solo 0,28. No hace falta tocar la importación: ajusta la **Scale** del Transform de cada objeto.
 
 | Objeto | Scale (X = Y) | Tamaño final aprox. |
-|---|---|---|
+| --- | --- | --- |
 | Árbol | 0,5 | 6,4 × 3,6 |
 | Cesta | 0,25 | 1,8 × 1,8 |
 | Manzana | 0,12 | 0,6 × 0,6 |
@@ -89,6 +90,7 @@ El pájaro es pixel art (28 × 28 píxeles): selecciónalo en Project → **Filt
 **Qué pide:** montar la escena como la imagen con los sprites del paquete **y** sprites básicos de Unity, usando la **z** para colocar unos detrás de otros.
 
 **Pasos:**
+
 1. **Sprites básicos:** en Project, clic derecho en `Sprites` → **Create → 2D → Sprites → Square**. Se crea un cuadrado blanco.
 2. **Cielo:** arrastra el `Square` a la Hierarchy → F2 → `Fondo` → **Color** (en Sprite Renderer) azul claro → Scale X = 22, Y = 12 → **Position Z = 10**.
 3. **Suelo:** otro `Square` → `Suelo` → verde → Scale X = 22, Y = 2 → Position (0, -5, **5**).
@@ -100,11 +102,13 @@ El pájaro es pixel art (28 × 28 píxeles): selecciónalo en Project → **Filt
 **Cómo demostrarlo:** en la Scene, pulsa el botón **2D** para pasar a 3D y gira la vista: se ven las capas separadas en profundidad.
 
 **Errores típicos:**
+
 - El fondo tapa todo → su z es menor que la de los demás (por ejemplo 0 o negativa). Ponle 10.
 - Un objeto no se ve → su z es menor que -10 (queda detrás de la cámara) o mayor que el *Far* de la cámara (1000).
 - Alguien tocó *Order in Layer*: el orden manda **antes** que la z. Déjalo a 0 en todos.
 
 **Preguntas de la profesora:**
+
 - *¿Por qué usas z y no Order in Layer?* → Porque lo pide el enunciado. Con todo en la misma capa y orden, Unity desempata por la distancia a la cámara.
 - *¿La z afecta a la física 2D?* → No. La física 2D solo usa x e y: una manzana en z 0 y un árbol en z 5 chocarían si los dos tuvieran collider.
 
@@ -181,6 +185,7 @@ public class Jugador : MonoBehaviour
 ```
 
 **Línea a línea** (la parte de los puntos se explica en §10):
+
 - `using UnityEngine.InputSystem;` → da acceso a `InputActionReference`, del sistema de entrada nuevo que trae Unity 6.
 - `[SerializeField] InputActionReference mover;` → campo privado pero visible en el Inspector: ahí arrastras la acción `Teclado/Mover` del asset `Controles`. Uso `SerializeField` y no `public` porque ningún otro script necesita tocarlo.
 - `float velocidad = 10;` → el valor del enunciado. Al estar serializado se puede cambiar en el Inspector sin tocar el código, pero **el Inspector manda**: si allí pone 5, va a 5.
@@ -192,6 +197,7 @@ public class Jugador : MonoBehaviour
 **Cómo comprobarlo:** ▶ → **clic dentro de la ventana Game** (si no, no tiene el foco del teclado) → flechas. En el Inspector del Rigidbody2D (sección *Info*) se ve *Linear Velocity* = (10, 0) / (-10, 0) / (0, 0).
 
 **Errores típicos:**
+
 - `NullReferenceException` en `mover.action` → no has arrastrado la acción al hueco **Mover** del script.
 - No se mueve → falta `Enable()`, no hiciste clic en Game, o el asset no está guardado (*Save Asset*).
 - La cesta cae → Gravity Scale no está a 0 o falta *Freeze Position Y*.
@@ -214,11 +220,13 @@ void Update()
 `Keyboard.current` lee el teclado directamente con el sistema nuevo. `isPressed` es verdadero **mientras** la tecla está pulsada, que es justo lo que pide el enunciado.
 
 **Preguntas de la profesora:**
+
 - *¿Por qué Dynamic y no Kinematic?* → Un Kinematic no lo paran los colliders estáticos: atravesaría los límites invisibles. Dynamic sí choca; la gravedad la anulo con Gravity Scale 0.
 - *¿Por qué `linearVelocity` y no `transform.position`?* → Lo pide el enunciado, y además así la física detecta los choques con los límites. Moviendo el Transform a mano la cesta se «teletransporta» y puede atravesarlos.
 - *¿Qué diferencia hay entre `linearVelocity` y `velocity`?* → Es lo mismo: Unity 6 renombró `velocity` a `linearVelocity`. El nombre antiguo sale como obsoleto.
 
 🔧 **Variantes:**
+
 - «Que se mueva con A/D» → en `Controles` cambia los paths a `<Keyboard>/a` y `<Keyboard>/d` (o añade un segundo 1D Axis con ellas).
 - «Que mire hacia donde va» → al final de `Update`: `if (direccion > 0) transform.eulerAngles = new Vector3(0, 0, 0); else if (direccion < 0) transform.eulerAngles = new Vector3(0, 180, 0);`
 - «Que acelere poco a poco» → `rb.AddForce(new Vector2(direccion * fuerza, 0));` y pon *Linear Damping* a 2 para que frene.
@@ -236,6 +244,7 @@ Es invisible porque es un objeto vacío: no tiene Sprite Renderer. Se ve como un
 **Por qué x = ±11,2:** el borde de la pantalla está en ±10,67 (§3). El collider mide 1 de ancho, así que su cara interior queda en ±10,7: la cesta se para justo al llegar al borde.
 
 **Errores típicos:**
+
 - La cesta atraviesa el límite → el límite tiene Is Trigger marcado, o la cesta es Kinematic.
 - La cesta tiembla contra el límite → normal en Dynamic con mucha velocidad. Pon *Collision Detection = Continuous* en el Rigidbody2D de la cesta.
 
@@ -290,6 +299,7 @@ public class Pajaro : MonoBehaviour
 ```
 
 **Movimiento, línea a línea:**
+
 - `transform.right` → el eje X rojo **del propio pájaro**: su «parte delantera», porque el sprite mira a la derecha. Si el pájaro está girado 180° en Y, `transform.right` vale (-1, 0, 0) y avanza hacia la izquierda **sin cambiar el código**. Por eso no uso `Vector3.right`, que siempre apunta a la derecha del mundo.
 - `* velocidad * Time.deltaTime` → `deltaTime` son los segundos desde el frame anterior (unos 0,016 a 60 FPS). Multiplicar por él convierte «5 por frame» en «**5 por segundo**», igual en un ordenador rápido o lento. **Esto es «en función del tiempo»** del enunciado.
 - `transform.position +=` → mueve el Transform directamente, como pide el enunciado, sin usar la física.
@@ -297,11 +307,13 @@ public class Pajaro : MonoBehaviour
 **Cómo comprobarlo:** ▶ y mira el Transform de un pájaro: la x crece unas 5 unidades por segundo.
 
 **Errores típicos:**
+
 - Va hacia atrás → el sprite mira a la izquierda: usa `-transform.right`.
 - Va rapidísimo o lentísimo según el PC → falta `Time.deltaTime`.
 - Los 3 pájaros no cambian al editar el prefab → editaste una instancia. Abre el prefab con doble clic en `Prefabs`, o en la instancia usa **Overrides → Apply All**.
 
 🔧 **Variantes:**
+
 - «Que el pájaro también suba y baje» → `transform.position += new Vector3(0, Mathf.Sin(Time.time * 2) * Time.deltaTime, 0);` debajo del avance.
 - «Velocidad distinta en cada pájaro» → cambia `velocidad` en el Inspector de cada instancia (queda en negrita: es un *override*).
 
@@ -310,6 +322,7 @@ public class Pajaro : MonoBehaviour
 **Qué pide:** al llegar al borde de la pantalla, el pájaro **se gira visualmente** y vuelve en dirección contraria.
 
 Está en el mismo `Pajaro.cs`:
+
 - `borde = Camera.main.orthographicSize * Camera.main.aspect;` → calcula la x del borde **a partir de la cámara**: *Size* es la media altura visible (6) y *aspect* es ancho/alto (1920/1080 = 1,78). 6 × 1,78 = **10,67**. Si cambias el Size o la resolución, el borde se recalcula solo. Se hace en `Start` porque no cambia durante la partida.
 - `if (transform.position.x > borde)` → ha pasado el borde derecho → `eulerAngles = (0, 180, 0)`: gira 180° sobre el eje Y. Visualmente el sprite queda **en espejo** (mira a la izquierda) y, como el avance usa `transform.right`, **la dirección cambia sola**. Un solo cambio da las dos cosas que pide el enunciado.
 - `else if (x < -borde)` → borde izquierdo → `eulerAngles = (0, 0, 0)`: vuelve a mirar a la derecha.
@@ -319,6 +332,7 @@ Está en el mismo `Pajaro.cs`:
 **Cómo comprobarlo:** ▶ y deja pasar unos segundos: cada pájaro llega al borde, se ve girado y vuelve.
 
 **Errores típicos:**
+
 - Se gira pero sigue en la misma dirección → mueves con `Vector3.right` en lugar de `transform.right`.
 - Gira antes del borde o sale de la pantalla → el Size de la cámara no es el que crees, o la ventana Game no está en Full-HD.
 - Se queda temblando en el borde → usaste `Rotate` (ver arriba).
@@ -330,6 +344,7 @@ Está en el mismo `Pajaro.cs`:
 ## 9. El pájaro toca una manzana: la destruye y acelera (1 pt)
 
 **Prefab Manzana** (lo usan este requisito, el 10 y el 11):
+
 1. Arrastra `manzana` a la Hierarchy → F2 → **Manzana** → Scale 0,12 → **Tag = Manzana**.
 2. **Add Component → Rigidbody 2D** → Dynamic, Gravity Scale 1 (cae despacio; súbelo si la quieres más rápida).
 3. **Add Component → Circle Collider 2D** → **Is Trigger** ✔.
@@ -357,6 +372,7 @@ void OnTriggerEnter2D(Collider2D collision)
 **Cómo comprobarlo:** ▶ → selecciona un pájaro y mira su campo *Velocidad* en el Inspector mientras cruza las manzanas que caen.
 
 **Errores típicos:**
+
 - No pasa nada al tocarse → la manzana no tiene el tag `Manzana`, no tiene Is Trigger, o el método está mal escrito (`OnTriggerEnter` sin `2D`, o con `Collision2D` en vez de `Collider2D`).
 - Se destruye el pájaro → `Destroy(gameObject)` en lugar de `Destroy(collision.gameObject)`.
 
@@ -424,6 +440,7 @@ public class Spawner : MonoBehaviour
 ```
 
 **Línea a línea:**
+
 - `using System.Collections;` → ahí está `IEnumerator`. Sin esta línea: error `CS0246`.
 - `StartCoroutine(CrearManzanas());` → arranca la corrutina una vez. A partir de ahí se ejecuta «a trozos», frame a frame.
 - `IEnumerator CrearManzanas()` → una **corrutina** es un método que puede **pausarse** (`yield return`) y seguir donde lo dejó, sin bloquear el juego.
@@ -460,12 +477,14 @@ void Update()
 **Cómo comprobarlo:** ▶ → en la Hierarchy aparece una `Manzana(Clone)` cada 2 segundos, cada vez en una x distinta.
 
 **Errores típicos:**
+
 - `UnassignedReferenceException: prefabManzana` → hueco vacío en el Inspector.
 - Las manzanas desaparecen de la escena al borrar la original → arrastraste el objeto de la Hierarchy en vez del prefab de `Prefabs`.
 - Sale una sola manzana → falta el `while (true)`.
 - Salen miles a la vez → falta el `yield return` dentro del `while` (y el editor se cuelga).
 
 **Preguntas de la profesora:**
+
 - *¿Qué es una corrutina y por qué la usamos?* → Un método que puede pausarse con `yield return` y continuar más tarde sin congelar el juego. La usamos para esperas («cada 2 s», «durante 0,2 s ponlo rojo») sin llevar contadores en `Update`.
 - *¿Por qué el Spawner es un objeto vacío?* → Solo necesita ejecutar un script: no se ve ni choca, así que no necesita Sprite Renderer ni collider.
 
@@ -483,7 +502,7 @@ void Update()
 ## 13. «No funciona»: síntoma → causa → arreglo
 
 | Síntoma | Causa | Arreglo |
-|---|---|---|
+| --- | --- | --- |
 | La cesta no se mueve | Acción sin `Enable()`, Game sin foco o hueco *Mover* vacío | `Enable()` en `OnEnable`, clic en Game, arrastrar la acción |
 | La cesta cae | Gravity Scale 1 | Gravity Scale 0 + Freeze Position Y |
 | La cesta sale de la pantalla | Límites con Is Trigger, cesta Kinematic o límites mal colocados | Límites sólidos en x = ±11,2, cesta Dynamic |
@@ -517,7 +536,7 @@ Siempre: **Console → Clear** → ▶ → lee **el primer error rojo** y haz do
 **Componentes por objeto:**
 
 | Objeto | Rigidbody2D | Collider | Script | Tag |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Jugador (cesta) | Dynamic, Gravity 0, Freeze Pos Y + Rot Z | Box | Jugador | — |
 | LimiteIzq/Der | — | Box (sólido) | — | — |
 | Pajaro (prefab) | Kinematic | Circle | Pajaro | — |
@@ -527,6 +546,7 @@ Siempre: **Console → Clear** → ▶ → lee **el primer error rojo** y haz do
 **Números del enunciado:** cesta 10 · pájaro 5 · +50 % = `*= 1.5f` · puntos `Random.Range(1, 4)` · spawner cada 2 s, x `-10.5f..10.5f`, y `2f..5f` · cámara Size 6 · Game 1920×1080.
 
 **Plan de ensayo** (antes de la recuperación):
+
 1. **Ensayo 1, con la guía delante (≈2 h):** proyecto nuevo, sigue §3–§12 sin saltarte nada y exporta el package.
 2. **Ensayo 2, solo con la tabla de §1 y la chuleta (≈1 h 30):** cronométrate con el plan de §2.
 3. **Ensayo 3, variantes:** haz 3 🔧 al azar (A/D, puntos para ganar, InvokeRepeating…).

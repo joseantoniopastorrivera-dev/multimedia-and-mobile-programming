@@ -22,7 +22,7 @@ Esto sí está decidido: es el alcance elegido para la primera versión (mapa, c
 ## 3. Fases
 
 | Fase | Contenido | Estado |
-|---|---|---|
+| --- | --- | --- |
 | 1 | `Core` (lógica en C# puro), tests y versión de consola para probarla | Hecha con valores provisionales |
 | 2 | Unity 2D: Tilemap del instituto, escena de combate y sprites del grupo, reutilizando `Core` | Pendiente |
 | 3 | Niveles y experiencia, guardado, rival... | Por decidir (grupo) |
@@ -34,7 +34,7 @@ Esto sí está decidido: es el alcance elegido para la primera versión (mapa, c
 *Provisional en el código* (`Tipos.cs`): Normal, Fuego, Agua y Planta en triángulo, con x2 (muy eficaz), x0,5 (poco eficaz) y x1 (neutro).
 
 | Ataque \ Defensor | ... | ... |
-|---|---|---|
+| --- | --- | --- |
 | ... | | |
 
 ## 5. Personajes / criaturas
@@ -42,7 +42,7 @@ Esto sí está decidido: es el alcance elegido para la primera versión (mapa, c
 **Por decidir (grupo):** lista de personajes, su tipo, sus estadísticas, sus ataques y su sprite.
 
 | Nombre | Tipo | Vida | Ataque | Defensa | Velocidad | Ataques | Sprite |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | ... | | | | | | | |
 
 *Provisional en el código* (`Catalogo.cs`): 6 criaturas de ejemplo (Ascuín, Gotín, Brotel, Pelusín, Llamarón y Musgón).
@@ -52,7 +52,7 @@ Esto sí está decidido: es el alcance elegido para la primera versión (mapa, c
 **Por decidir (grupo).**
 
 | Ataque | Tipo | Potencia | Quién lo usa |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ... | | | |
 
 *Provisional en el código*: Embestida, Zarpazo, Tizón, Salpicón y Hojarasca.

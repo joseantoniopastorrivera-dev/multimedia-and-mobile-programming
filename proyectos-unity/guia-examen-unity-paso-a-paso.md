@@ -6,6 +6,7 @@
 > Unity 6 (6000.0.83f1) · plantilla **Universal 2D** · 3 horas · solo dan imágenes · entrega: `Assets/` con `Images`, `Prefabs`, `Scenes` y `Scripts`.
 
 ## Índice
+
 - [0. Mapa de ventanas y atajos](#0-mapa-de-ventanas-y-atajos)
 - [1. Plan de las 3 horas](#1-plan-de-las-3-horas)
 - [2. Fase A: preparar el proyecto (0:00-0:20)](#2-fase-a-preparar-el-proyecto-000-020)
@@ -28,7 +29,7 @@
 
 ## 0. Mapa de ventanas y atajos
 
-```
+```text
 ┌───────────┬─────────────────────────────┬────────────┐
 │ HIERARCHY │ SCENE (editar) / GAME (ver) │ INSPECTOR  │
 │ objetos   │                             │ componentes│
@@ -40,7 +41,7 @@
 ```
 
 | Atajo | Qué hace |
-|---|---|
+| --- | --- |
 | **W** / **E** / **R** | Herramienta mover / rotar / escalar (con el ratón en la Scene) |
 | **Ctrl+S** | Guardar la escena. Hazlo cada 5 minutos |
 | **Ctrl+D** | Duplicar el objeto seleccionado |
@@ -52,7 +53,9 @@
 | Botón central (o clic derecho) + arrastrar | Moverse por la Scene |
 
 ### Cómo añadir un componente (Add Component)
+
 Cada vez que la guía dice **«Add Component → X»**:
+
 1. Selecciona el objeto **en la Hierarchy** (columna izquierda). El Inspector, a la derecha, muestra sus componentes: Transform, Sprite Renderer…
 2. **Baja del todo en el Inspector** con la rueda del ratón. Al final, debajo del último componente (a veces debajo de un bloque gris de *Material*), está el botón ancho **Add Component**.
 3. Haz clic → se abre un buscador → **escribe el nombre** (por ejemplo, `Rigidbody 2D`, `Box Collider 2D` o el nombre de tu script) → haz clic en el resultado.
@@ -62,6 +65,7 @@ Cada vez que la guía dice **«Add Component → X»**:
 **Para comprobar que un objeto está completo,** mira los títulos de sus componentes en el Inspector. Una bala, por ejemplo, tiene que mostrar: *Transform*, *Sprite Renderer*, *Rigidbody 2D*, *Circle Collider 2D* y *Bala (Script)*.
 
 ### Arrastrar
+
 - **Arrastrar** algo de **Project** a la **Hierarchy** o a la **Scene** lo pone en la escena.
 - **Arrastrar** algo de la **Hierarchy** a la carpeta `Prefabs` lo convierte en **prefab** (se pone azul).
 - **Arrastrar** algo de **Project** a un **hueco del Inspector** rellena una variable de script.
@@ -72,7 +76,7 @@ Cada vez que la guía dice **«Add Component → X»**:
 
 ## 1. Plan de las 3 horas
 
-```
+```text
  0:00 ├─ A. Proyecto, carpetas e imágenes ┤ 0:20
  0:20 ├─ B. Escena: suelo, jugador y prefabs ┤ 0:50
  0:50 ├─ C. Input Actions ┤ 1:00
@@ -89,6 +93,7 @@ Cada vez que la guía dice **«Add Component → X»**:
 ## 2. Fase A: preparar el proyecto (0:00-0:20)
 
 ### A1. Crear el proyecto
+
 1. **Unity Hub** → **Nuevo proyecto**.
 2. Arriba, comprueba que la **Versión del Editor** es **6000.0.83f1**.
 3. Plantilla **Universal 2D**. ⚠️ Por defecto viene marcada *Universal 3D*: haz clic en la 2D.
@@ -99,10 +104,12 @@ Cada vez que la guía dice **«Add Component → X»**:
 > En el aula (Linux): si Hub dice «Localizar o instalar Unity Editor», ve a **Localizar** → `/opt/Unity-6000.0.83f1/Editor/` → el archivo **`Unity`** de 96 MB, el del icono de exclamación (no el `.debug`). Si dice «No hay licencias activas»: **Gestionar licencias → Añadir → Obtener una licencia personal gratuita**.
 
 ### A2. Carpetas
+
 1. En **Project**, haz clic en `Assets`.
 2. Clic derecho en un hueco vacío → **Create → Folder** → `Images`. Repite con `Prefabs` y `Scripts`. `Scenes` ya existe.
 
 ### A3. Importar las imágenes
+
 1. Arrastra las imágenes del profe desde el explorador de archivos a la carpeta **`Images`** de Project.
 2. Selecciona **todas** (clic en la primera y **Shift+clic** en la última) y, en el Inspector:
    - **Texture Type:** Sprite (2D and UI)
@@ -111,6 +118,7 @@ Cada vez que la guía dice **«Add Component → X»**:
    - Pulsa **Apply**.
 
 ### A4. ¿Imagen suelta u hoja de sprites?
+
 - **Un solo dibujo:** **Sprite Mode = Single**. Ya está.
 - **Varios dibujos en una imagen** (hoja): **Sprite Mode = Multiple** → **Apply** → botón **Open Sprite Editor**. Si no aparece: **Window → 2D → Sprite Editor**. Después:
   1. Desplegable **Slice**, arriba a la izquierda → **Type: Automatic**, **Pivot: Center**, **Method: Delete Existing** → botón **Slice**.
@@ -123,10 +131,12 @@ Cada vez que la guía dice **«Add Component → X»**:
      - ⚠️ El fondo opaco **viaja con el recorte** (se ve un cuadro negro). Unity no lo quita. Usa un PNG con transparencia, o una forma de Unity (Create → 2D → Sprites → Circle) como sustituto.
 
 ### A5. Tamaño (Pixels Per Unit)
+
 - **Más PPU = más pequeño.** Si al ponerlo en la escena sale **gigante**, **sube** Pixels Per Unit. Si sale **diminuto**, **bájalo** (por ejemplo, de 100 a 32 o a 16). Pulsa **Apply**.
 - Referencia: un personaje debería medir de 1 a 2 cuadros de la rejilla.
 
 ### A6. Tags y layers (hazlo ya, así no se te olvida)
+
 1. Selecciona cualquier objeto → en el Inspector, **Tag → Add Tag…**
 2. Bajo **Tags**, pulsa **+** → escribe el nombre → **Save**. Crea los que vayas a usar: `Suelo`, `Moneda`, `Enemigo`, `Tope`… `Player` ya existe.
 3. En el mismo panel, despliega **Layers** y en **User Layer 6** escribe `Suelo`.
@@ -138,9 +148,11 @@ Cada vez que la guía dice **«Add Component → X»**:
 ## 3. Fase B: montar la escena (0:20-0:50)
 
 ### B1. Formas simples si no hay imagen para algo
+
 Project → `Images` → clic derecho → **Create → 2D → Sprites → Square** (o **Circle**, **Triangle**…). Se colorea con **Sprite Renderer → Color**.
 
 ### B2. Suelo o plataforma
+
 1. Arrastra la imagen o el `Square` a la Scene → **F2** → `Plataforma`.
 2. **Transform → Scale:** por ejemplo, X = 6 y Y = 0.5.
 3. **Add Component → Box Collider 2D**. Deja *Is Trigger* sin marcar.
@@ -150,6 +162,7 @@ Project → `Images` → clic derecho → **Create → 2D → Sprites → Square
 7. Para cambiar **todas** a la vez: selecciona el **prefab en Project** y cambia ahí lo que quieras.
 
 ### B3. Jugador
+
 1. Arrastra el sprite → **F2** → `Jugador`.
 2. Transform → **⋮ → Reset** (lo deja en 0, 0, 0).
 3. **Tag: Player.**
@@ -167,26 +180,31 @@ Project → `Images` → clic derecho → **Create → 2D → Sprites → Square
 7. **Prueba:** ▶ Play. Tiene que caer y quedarse de pie sobre la plataforma sin volcar.
 
 ### B4. Objetos que se recogen (moneda)
+
 1. Sprite → `Moneda` → **Circle Collider 2D** con **Is Trigger ✔** → **Tag: Moneda**.
 2. No necesita Rigidbody: el jugador ya lo tiene.
 3. Arrástrala a `Prefabs`. Si se crea por código (spawner), **bórrala de la escena** después.
 
 ### B5. Bala
+
 1. Sprite pequeño → `Bala`.
 2. **Rigidbody 2D:** Body Type **Kinematic**. **Collision Detection: Continuous**.
 3. **Circle o Capsule Collider 2D** con **Is Trigger ✔**.
 4. Arrástrala a `Prefabs` y **bórrala de la escena**.
 
 ### B6. Enemigo
+
 1. Sprite → `Enemigo` (o `Tortuga`) → **Tag: Enemigo**.
 2. **Rigidbody 2D Dynamic** con **Freeze Rotation Z ✔**.
 3. **Box o Capsule Collider 2D**, sin trigger.
 4. Si patrulla: crea **Topes**. Ve a **Create Empty** → `Tope` → **Box Collider 2D** con **Is Trigger ✔** → **Tag: Tope**. Pon uno a cada lado del recorrido. Sin sprite, así es invisible.
 
 ### B7. Spawner (generador)
+
 **Create Empty** → `Spawner`. Ahí irá el script que crea objetos (receta 5.5).
 
 ### B8. Cámara
+
 Selecciona **Main Camera** → **Size** (Projection Orthographic): más grande = ves más mapa. Colócala para que se vea todo el nivel en la ventana **Game**.
 
 **Ctrl+S.**
@@ -210,7 +228,7 @@ Selecciona **Main Camera** → **Size** (Projection Orthographic): más grande =
 ⚠️ **Si Listen graba una tecla rara** (a menudo «-» en teclado español): selecciona el binding → en **Path**, pulsa el botón **T** (modo texto) → escribe el path y pulsa Enter.
 
 | Tecla | Path |
-|---|---|
+| --- | --- |
 | Espacio | `<Keyboard>/space` |
 | Letras | `<Keyboard>/a`, `<Keyboard>/w`, `<Keyboard>/j`… |
 | Flechas | `<Keyboard>/leftArrow`, `<Keyboard>/rightArrow`, `<Keyboard>/upArrow`, `<Keyboard>/downArrow` |
@@ -227,6 +245,7 @@ Selecciona **Main Camera** → **Size** (Projection Orthographic): más grande =
 ## 5. Fase D: scripts y conectarlos (1:00-2:30)
 
 ### 5.1 Crear un script y abrirlo
+
 1. Project → `Scripts` → clic derecho → **Create → Scripting → MonoBehaviour Script**. En otras versiones: **Create → C# Script**.
 2. **Pon el nombre en el momento**, por ejemplo `Jugador`, y pulsa Enter. ⚠️ El nombre del archivo y el de la `class` tienen que ser **idénticos**. Si lo renombras después, cambia también la `class`.
 3. Doble clic → se abre el editor de código. Pega el código, guarda con **Ctrl+S** y **vuelve a Unity**, que compila solo (abajo a la derecha sale una ruedita).
@@ -235,6 +254,7 @@ Selecciona **Main Camera** → **Size** (Projection Orthographic): más grande =
 6. **Rellenar los huecos** que aparecen en el Inspector, arrastrando desde Project o desde la Hierarchy.
 
 ### 5.2 Receta JUGADOR
+
 **Necesita:** Rigidbody2D Dynamic + Freeze Rotation Z, Capsule Collider 2D, tag Player, hijo `PuntoDisparo`. **Teclas:** Input Actions de la fase C.
 
 ```csharp
@@ -337,6 +357,7 @@ public class Jugador : MonoBehaviour
 ```
 
 **Conectar (Inspector del Jugador):**
+
 1. **Mover / Saltar / Atacar:** en Project, despliega `Controles` (flechita ▶) y arrastra `Teclado/Mover` al hueco *Mover*, y lo mismo con las otras dos.
 2. **Mascara Suelo:** desplegable → marca **Suelo**.
 3. **Prefab Bala:** arrastra el **prefab** `Bala` desde `Prefabs`.
@@ -347,12 +368,14 @@ public class Jugador : MonoBehaviour
 **Si no hay que disparar:** borra `atacar`, `prefabBala`, `puntoDisparo` y el método `Atacar`, o simplemente no lo uses. ⚠️ Si dejas los huecos vacíos y pulsas la tecla, sale un error `NullReference`.
 
 **Variante nave (4 direcciones, sin gravedad):** Rigidbody2D con **Gravity Scale = 0** y en `Update`:
+
 ```csharp
 Vector2 dir = mover.action.ReadValue<Vector2>();   // Mover con Control Type = Vector 2
 rb.linearVelocity = dir * velocidad;               // se mueve en X e Y
 ```
 
 ### 5.3 Receta BALA
+
 **Necesita:** Rigidbody2D **Kinematic** + Continuous, collider **Is Trigger**, prefab.
 
 ```csharp
@@ -379,10 +402,12 @@ public class Bala : MonoBehaviour
     }
 }
 ```
+
 **Si sale hacia arriba:** el `PuntoDisparo` no tiene **Rotation Z = -90**. O cambia `transform.up` por `transform.right`.
 **Si sale hacia atrás al girar:** el jugador se gira con `flipX` en lugar de `eulerAngles`. Usa `eulerAngles`.
 
 ### 5.4 Receta MONEDA
+
 **Necesita:** collider **Is Trigger**, tag `Moneda`. La recogida la hace el Jugador (5.2). Si además tiene que **caducar**, ponle este script:
 
 ```csharp
@@ -414,11 +439,14 @@ public class Moneda : MonoBehaviour
     }
 }
 ```
+
 **Variantes rápidas:**
+
 - Que **gire**: en `Update`, `transform.Rotate(0, 0, 90 * Time.deltaTime);`.
 - Que se **desvanezca**: baja `sr.color.a` en un bucle con `yield return null` (bloque 10 de la chuleta).
 
 ### 5.5 Receta SPAWNER
+
 **Necesita:** objeto vacío `Spawner` + este script + arrastrar el **prefab** al hueco.
 
 ```csharp
@@ -448,10 +476,12 @@ public class Spawner : MonoBehaviour
     }
 }
 ```
+
 **Alternativa sin corrutina:** `void Start() { InvokeRepeating("Crear", 1f, 2f); }` y un método `void Crear() { Instantiate(...); }`. Crea uno cada 2 segundos.
 **Que salga en la posición del Spawner:** usa `transform.position` en lugar de `pos`.
 
 ### 5.6 Receta ENEMIGO QUE PATRULLA
+
 **Necesita:** Rigidbody2D Dynamic + Freeze Rotation Z, collider sin trigger, tag `Enemigo`, y **Topes** (trigger, tag `Tope`) a los lados.
 
 ```csharp
@@ -489,10 +519,12 @@ public class Enemigo : MonoBehaviour
     }
 }
 ```
+
 **Sin Topes (por tiempo):** en `Update`, con `contador += Time.deltaTime; if (contador >= 2) { derecha = !derecha; Girar(); contador = 0; }`.
 **Que muera al pisarlo:** solución 4 de la chuleta (`collision.GetContact(0).normal.y > 0.5f`).
 
 ### 5.7 Receta OBJETO QUE GIRA o SE MUEVE SOLO
+
 Sin Rigidbody, si **no** tiene que chocar con nada. Con Rigidbody **Kinematic**, si tiene que detectar choques.
 
 ```csharp
@@ -511,7 +543,9 @@ public class Movimiento : MonoBehaviour
     }
 }
 ```
+
 **Ángulos de Euler, de un vistazo:**
+
 - `transform.eulerAngles = new Vector3(0, 0, 45);` fija 45°.
 - `transform.rotation = Quaternion.Euler(0, 0, 45);` hace lo mismo.
 - `transform.Rotate(0, 0, 45);` **suma** 45° a lo que ya tenga.
@@ -542,6 +576,7 @@ public class Cronometro : MonoBehaviour
     }
 }
 ```
+
 - Para **mostrar el tiempo** sin UI (la UI no entra): `Debug.Log` en la Console o una variable `[SerializeField]` para verla en el Inspector durante el Play.
 - **Corrutina o contador:** el profe acepta las dos. La corrutina es para secuencias («espera, haz, espera»); el contador, para cosas que se comprueban en cada frame.
 
@@ -563,7 +598,7 @@ public class Cronometro : MonoBehaviour
 ## 7. Si algo falla
 
 | Síntoma | Causa | Arreglo |
-|---|---|---|
+| --- | --- | --- |
 | Hub: «Localizar o instalar Editor» | Editor no registrado | Localizar → `/opt/Unity-6000.0.83f1/Editor/Unity` |
 | Hub: «No hay licencias activas» | Falta la licencia | Gestionar licencias → licencia personal gratuita |
 | Al arrastrar la imagen sale una fila de dibujos | Hoja sin cortar o recorte que une varios | Sprite Editor → Slice, o elige otro recorte |
