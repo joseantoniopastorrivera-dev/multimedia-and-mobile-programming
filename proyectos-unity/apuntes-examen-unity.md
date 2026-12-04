@@ -5,6 +5,7 @@
 > Unity 6 (6000.0.83f1) · plantilla **Universal 2D** · 3 horas · el profe da solo las imágenes · se entrega `Assets/` con `Images/`, `Prefabs/`, `Scenes/` y `Scripts/`.
 
 ## Índice
+
 1. [Arranque: los 10 primeros minutos](#1-arranque-los-10-primeros-minutos)
 2. [Montar la escena](#2-montar-la-escena)
 3. [Componentes: Rigidbody2D y Collider2D](#3-componentes-rigidbody2d-y-collider2d)
@@ -25,17 +26,20 @@
 ## 1. Arranque: los 10 primeros minutos
 
 🖱️ **Crear el proyecto**
+
 1. Unity Hub → **Nuevo proyecto** → plantilla **Universal 2D**. Ojo: por defecto viene marcada Universal 3D.
 2. Editor **6000.0.83f1**, ponle nombre y pulsa **Crear proyecto**.
 3. En el aula (Linux), si Hub no encuentra el editor, ve a *Instalaciones → Localizar* → `/opt/Unity-6000.0.83f1/Editor/Unity`. Si no tienes licencia: *Gestionar licencias → Añadir → licencia personal gratuita*.
 
 🖱️ **Crear las carpetas que pide la entrega**
+
 - En la ventana **Project**, clic derecho en `Assets` → **Create → Folder**. Crea `Images`, `Prefabs` y `Scripts`. `Scenes` ya existe.
 - Arrastra las imágenes del profe desde el explorador de archivos a `Assets/Images`.
 
 🖱️ **Configurar las imágenes** (selecciona la imagen y mira el **Inspector**)
+
 | Campo | Valor | Por qué |
-|---|---|---|
+| --- | --- | --- |
 | Texture Type | **Sprite (2D and UI)** | Para poder arrastrarla a la escena |
 | Sprite Mode | **Single** si es un dibujo; **Multiple** si es una hoja con varios fotogramas | — |
 | Pixels Per Unit | El tamaño en píxeles de un «tile». Por ejemplo, 16 o 32 | Controla lo grande que se ve. Si sale enorme, súbelo |
@@ -49,6 +53,7 @@ Al terminar, pulsa **Apply**. Para cortar una hoja *Multiple*, abre **Sprite Edi
 ## 2. Montar la escena
 
 🖱️ **Pasos**
+
 - **Arrastrar un sprite** desde `Images` a la **Hierarchy** o a la **Scene** crea un GameObject con `SpriteRenderer`.
 - **Renombrar:** selecciona el objeto y pulsa F2 (o cambia el nombre arriba en el Inspector).
 - **Qué se dibuja delante:** `SpriteRenderer → Order in Layer`. Cuanto mayor el número, más delante. El fondo, por ejemplo, en -10.
@@ -68,20 +73,23 @@ Al terminar, pulsa **Apply**. Para cortar una hoja *Multiple*, abre **Sprite Edi
 🖱️ Inspector → **Add Component** → escribe `Rigidbody2D` o `Box Collider 2D` / `Circle Collider 2D` / `Capsule Collider 2D`.
 
 ### Body Type del Rigidbody2D
+
 | Tipo | Le afecta la gravedad y lo empujan | Se mueve con | Ejemplo en Plataformas |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Dynamic** | Sí | `linearVelocity`, `AddForce` | Jugador (Humano), Tortuga |
 | **Kinematic** | No (solo se mueve por código) | `linearVelocity`, `MovePosition` | Bala |
 | **Static** | No se mueve | — | Plataformas (aunque basta con poner solo el Collider) |
 
 ### Ajustes que casi siempre hay que tocar
+
 - **Constraints → Freeze Rotation Z ✔** en el jugador y los enemigos. Si no lo marcas, al chocar con una esquina se vuelcan.
 - **Gravity Scale = 0** en los objetos que no deben caer, como balas o naves.
 - **Collision Detection = Continuous** en las balas rápidas. Así no atraviesan las paredes.
 
 ### Qué collider poner a cada cosa
+
 | Objeto | Collider | Is Trigger |
-|---|---|---|
+| --- | --- | --- |
 | Plataforma o suelo | Box Collider 2D | ❌ (choque físico) |
 | Jugador | Capsule o Box Collider 2D | ❌ |
 | Enemigo sólido (tortuga) | Box o Capsule Collider 2D | ❌ |
@@ -96,6 +104,7 @@ Al terminar, pulsa **Apply**. Para cortar una hoja *Multiple*, abre **Sprite Edi
 ## 4. Control por teclado (Input System)
 
 ### Forma A: la rápida, sin crear acciones (útil si vas justo de tiempo)
+
 ```csharp
 using UnityEngine;
 using UnityEngine.InputSystem;              // necesario para Keyboard
@@ -116,11 +125,13 @@ public class MovimientoRapido : MonoBehaviour
     }
 }
 ```
+
 - `isPressed` sirve para el movimiento continuo. `wasPressedThisFrame` sirve para acciones de una vez: saltar o disparar.
 
 ### Forma B: la del profe, con Input Actions e `InputActionReference`
 
 🖱️ **Crear las acciones** (en Plataformas ya vienen en `Plataformas.inputactions`):
+
 1. En Project: clic derecho → **Create → Input Actions** y llámalo, por ejemplo, `Controles`. Doble clic para abrirlo.
 2. **Action Maps → +** → `Teclado`.
 3. **Actions → +** → `Mover`. En las *Action Properties*: **Action Type = Value** (o Pass Through) y **Control Type = Axis**.
@@ -130,6 +141,7 @@ public class MovimientoRapido : MonoBehaviour
 7. Pulsa **Save Asset** (o marca *Auto-Save*). Si no guardas, no existe.
 
 🖱️ **Conectar las acciones al script:**
+
 1. Pon el script `Jugador` en el objeto del jugador.
 2. En Project, despliega la flechita del `.inputactions`: aparecen las acciones, como `Teclado/Mover`.
 3. Arrastra cada acción a su hueco del Inspector: **Mover**, **Saltar** y **Atacar**.
@@ -166,6 +178,7 @@ public class Jugador : MonoBehaviour
     private void Saltar(InputAction.CallbackContext ctx) { /* saltar */ }
 }
 ```
+
 - **Eventos:** `started` se lanza al empezar a pulsar, `performed` cuando la acción se completa y `canceled` al soltar. Para saltar y disparar se usa `started`.
 - **`ReadValue<T>()`:** el tipo depende del *Control Type*: `Axis` → `float`; `Vector 2` → `Vector2` (para moverse en 4 direcciones, por ejemplo una nave).
 - ⚠️ **Nota del `Enable()`:** si las teclas no hacen nada, es que la acción no está activada. Funciona sin `Enable()` solo si el asset está puesto como *Project-wide Actions* en **Edit → Project Settings → Input System Package**. Con `Enable()` en `OnEnable` funciona siempre.
@@ -176,7 +189,7 @@ public class Jugador : MonoBehaviour
 ## 5. Movimiento
 
 | Forma | Código | Cuándo |
-|---|---|---|
+| --- | --- | --- |
 | Por Transform | `transform.position += new Vector3(dir, 0, 0) * velocidad * Time.deltaTime;` | Objeto **sin** Rigidbody (decorado, nave sencilla) |
 | Translate | `transform.Translate(Vector3.right * velocidad * Time.deltaTime);` | Igual, pero se mueve en sus **ejes locales** (si está girado, va hacia donde mira) |
 | Velocidad física | `rb.linearVelocityX = dir * velocidad;` | Objeto **con** Rigidbody2D. Es lo que usa el profe |
@@ -189,6 +202,7 @@ public class Jugador : MonoBehaviour
 ⚠️ Si el objeto tiene Rigidbody, **no** lo muevas con `transform.position`: se teletransporta, atraviesa las paredes y la física falla.
 
 ### Salto con detección de suelo (Raycast, como el profe)
+
 ```csharp
 [SerializeField] float fuerzaSalto = 8;
 [SerializeField] bool enSuelo = false;
@@ -208,6 +222,7 @@ private void Saltar(InputAction.CallbackContext ctx)
         rb.linearVelocityY = fuerzaSalto;          // fija la velocidad vertical: el salto siempre mide lo mismo
 }
 ```
+
 - ⚠️ El `-1` depende de lo alto que sea el sprite: el rayo tiene que salir justo de los pies. Mira la línea roja en la Scene, con Play activo.
 - ⚠️ Si no saltas nunca, comprueba tres cosas: que las plataformas tienen la **layer** `Suelo`, que `mascaraSuelo` tiene `Suelo` marcado y que el rayo llega al suelo.
 
@@ -219,7 +234,7 @@ private void Saltar(InputAction.CallbackContext ctx)
 - En 2D, **girar en el plano = eje Z**. **Dar la vuelta** al personaje (mirar a izquierda o derecha) = 180° en **Y**.
 
 | Quiero… | Código |
-|---|---|
+| --- | --- |
 | Fijar una rotación exacta | `transform.eulerAngles = new Vector3(0, 0, 45);` |
 | Lo mismo, con Quaternion | `transform.rotation = Quaternion.Euler(0, 0, 45);` |
 | Girar sin parar (90° por segundo) | `transform.Rotate(0, 0, 90 * Time.deltaTime);` |
@@ -227,6 +242,7 @@ private void Saltar(InputAction.CallbackContext ctx)
 | Mirar a la derecha o a la izquierda | `transform.eulerAngles = new Vector3(0, dir > 0 ? 0 : 180, 0);` |
 
 Código del profe para girar al jugador:
+
 ```csharp
 if (direccion > 0)
     transform.eulerAngles = new Vector3(0, 0, 0);     // mira a la derecha
@@ -234,6 +250,7 @@ else if (direccion < 0)
     transform.eulerAngles = new Vector3(0, 180, 0);   // da la vuelta en Y: mira a la izquierda
 // si direccion == 0 no se toca: se queda mirando hacia donde estaba
 ```
+
 **Por qué rotar y no usar `flipX`:** al rotar el objeto también giran sus **hijos**, como el punto de disparo (`Arma`), y sus ejes locales (`transform.right`, `transform.up`). Con `spriteRenderer.flipX = true` solo se da la vuelta al dibujo, y la bala seguiría saliendo hacia el lado de antes.
 
 ⚠️ `eulerAngles` devuelve valores entre 0 y 360. Si pones -90, al leerlo obtienes 270. No compares con negativos.
@@ -244,7 +261,7 @@ else if (direccion < 0)
 ## 7. Colisiones y triggers
 
 | | Colisión | Trigger |
-|---|---|---|
+| --- | --- | --- |
 | Is Trigger | ❌ en los dos colliders | ✅ en al menos uno |
 | ¿Se atraviesan? | No: chocan, se paran o empujan | Sí: solo avisa |
 | Método | `OnCollisionEnter2D(Collision2D collision)` | `OnTriggerEnter2D(Collider2D collision)` |
@@ -276,7 +293,9 @@ private void OnCollisionEnter2D(Collision2D collision)
     }
 }
 ```
+
 ⚠️ Fallos típicos:
+
 - `OnTriggerEnter` sin **2D**: no salta nunca y no da error.
 - Parámetro equivocado: en trigger es `Collider2D` y en colisión es `Collision2D`.
 - El tag está mal escrito. Distingue mayúsculas.
@@ -288,6 +307,7 @@ private void OnCollisionEnter2D(Collision2D collision)
 ## 8. Instantiate y prefabs
 
 🖱️ **Crear un prefab:** monta el objeto en la escena (sprite, componentes, script, tag) y **arrástralo desde la Hierarchy a `Assets/Prefabs`**. Se vuelve azul.
+
 - Para editarlo: doble clic en el prefab, que abre el *Prefab Mode*. O cambia la copia de la escena y pulsa **Overrides → Apply All**.
 - Después puedes borrarlo de la escena si solo se va a crear por código.
 
@@ -304,6 +324,7 @@ private void Atacar(InputAction.CallbackContext ctx)
     // Instantiate(qué, dónde, con qué rotación). Sale con la rotación del arma: si el jugador está girado, la bala también
 }
 ```
+
 - `Instantiate(prefab, posicion, Quaternion.identity)` crea el objeto sin rotación. Es lo habitual para monedas.
 - Devuelve la copia, por si quieres tocarla: `GameObject b = Instantiate(...); b.name = "Bala";`.
 - Para crear en una posición aleatoria: `new Vector3(Random.Range(-8f, 8f), 4f, 0)`.
@@ -314,7 +335,7 @@ private void Atacar(InputAction.CallbackContext ctx)
 ## 9. Destroy
 
 | Código | Qué hace |
-|---|---|
+| --- | --- |
 | `Destroy(gameObject);` | Me destruyo yo (el objeto que tiene este script) |
 | `Destroy(gameObject, 3f);` | Me destruyo dentro de 3 segundos. Ideal en el `Start` de la bala |
 | `Destroy(collision.gameObject);` | Destruye el **otro** objeto del choque |
@@ -329,7 +350,7 @@ private void Atacar(InputAction.CallbackContext ctx)
 ## 10. Tiempo: deltaTime, contadores, Invoke y corrutinas
 
 | Herramienta | Para qué |
-|---|---|
+| --- | --- |
 | `Time.deltaTime` | Segundos desde el frame anterior. Hace el movimiento independiente de los FPS |
 | `Time.time` | Segundos desde que empezó el juego |
 | `FixedUpdate()` | Se ejecuta a ritmo fijo (50 veces por segundo). Pensado para la física (`AddForce`) |
@@ -340,6 +361,7 @@ private void Atacar(InputAction.CallbackContext ctx)
 El profe acepta cualquier método. Usa el que te salga más rápido.
 
 ### Contador en Update
+
 ```csharp
 float temporizador = 0f;
 void Update()
@@ -354,7 +376,9 @@ void Update()
 ```
 
 ### Corrutina
+
 Es un método que **se pausa sin congelar el juego** y continúa más tarde.
+
 ```csharp
 using System.Collections;                       // ⚠️ sin esto, IEnumerator no compila
 
@@ -372,12 +396,14 @@ IEnumerator CrearMonedas()                       // las corrutinas devuelven IEn
     }
 }
 ```
+
 - `yield return new WaitForSeconds(x)` espera x segundos. `yield return null` espera **un frame**: útil para animar poco a poco.
 - Para pararla: `StopAllCoroutines();` o `StopCoroutine(miCorrutina)`.
 - ⚠️ Un `while(true)` **sin** `yield` dentro cuelga Unity y tendrás que cerrarlo a la fuerza.
 - ⚠️ Si el objeto se destruye o se desactiva, sus corrutinas se paran.
 
 ### Corrutinas del profe para efectos visuales (las tienes en `Jugador.cs`)
+
 ```csharp
 IEnumerator Parpadeo()                               // parpadea 3 veces
 {
@@ -407,6 +433,7 @@ IEnumerator Desaparecer()                            // se desvanece y se destru
     Destroy(gameObject);
 }
 ```
+
 `sr` es el `SpriteRenderer`, que se obtiene en `Start` con `sr = GetComponent<SpriteRenderer>();`.
 
 ---
@@ -416,6 +443,7 @@ IEnumerator Desaparecer()                            // se desvanece y se destru
 > Copia la que te haga falta, cambia los nombres de tags y teclas y **arrastra las referencias en el Inspector**.
 
 ### Jugador de plataformas (versión del profe, con el disparo arreglado)
+
 ```csharp
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -502,6 +530,7 @@ public class Jugador : MonoBehaviour
 ```
 
 ### Bala (Rigidbody2D **Kinematic**, Collider **Is Trigger**)
+
 ```csharp
 using UnityEngine;
 
@@ -527,9 +556,11 @@ public class Bala : MonoBehaviour
     }
 }
 ```
+
 **Por qué está en `Start` y no en `Update` como lo hace el profe:** el resultado es el mismo, porque un cuerpo Kinematic mantiene su velocidad. Si te lo preguntan, las dos formas valen.
 
 ### Spawner (objeto vacío en la escena con este script)
+
 ```csharp
 using System.Collections;
 using UnityEngine;
@@ -554,6 +585,7 @@ public class SpawnerMonedas : MonoBehaviour
 ```
 
 ### Enemigo que patrulla (la Tortuga del profe)
+
 ```csharp
 using UnityEngine;
 
@@ -572,6 +604,7 @@ public class Tortuga : MonoBehaviour
     }
 }
 ```
+
 La versión con giro en los topes está en el bloque 14, mejora 5.
 
 ---
@@ -579,7 +612,7 @@ La versión con giro en los topes está en el bloque 14, mejora 5.
 ## 12. «No funciona»: síntoma → causa → arreglo
 
 | Síntoma | Causa | Arreglo |
-|---|---|---|
+| --- | --- | --- |
 | Las teclas no hacen nada | Acción no activada o referencia vacía | `action.Enable()` en `OnEnable`; arrastra las acciones al Inspector; **Save Asset** en el `.inputactions` |
 | `NullReferenceException` al pulsar Play | Hueco del Inspector vacío (prefab, Transform…) o falta un `GetComponent` | Mira la línea del error en la **Console** y rellena ese hueco |
 | No salta nunca | Plataformas sin la layer `Suelo`, `mascaraSuelo` vacía o el rayo no llega | Asigna la layer y la máscara; mira el rayo rojo en la Scene |
@@ -627,6 +660,7 @@ Enunciado del profe (foro de Moodle, 18 y 19/11/2026). Intenta cada uno **sin mi
 
 **Causa:** un solo rayo desde el centro deja de tocar el suelo en cuanto el centro sale de la plataforma, aunque los pies sigan encima.
 **Arreglo:** detectar con una **caja** del ancho de los pies en lugar de un rayo.
+
 ```csharp
 [SerializeField] Vector2 tamañoPies = new Vector2(0.8f, 0.1f);   // ancho casi igual al del jugador, muy fina
 
@@ -638,6 +672,7 @@ private void DetectarSuelo()
     // Si devuelve algo, cuenta como true
 }
 ```
+
 Alternativa: lanzar **dos** rayos, uno en cada pie (`origen ± new Vector3(0.4f, 0, 0)`), y `enSuelo = rayoIzq || rayoDer;`.
 </details>
 
@@ -645,6 +680,7 @@ Alternativa: lanzar **dos** rayos, uno en cada pie (`origen ± new Vector3(0.4f,
 <summary><b>Solución 2: efecto coyote</b></summary>
 
 **Idea:** guardar «hace cuánto que pisé suelo» y dejar saltar si fue hace poco.
+
 ```csharp
 [SerializeField] float tiempoCoyote = 0.15f;   // margen en segundos
 float contadorCoyote;
@@ -668,6 +704,7 @@ private void Saltar(InputAction.CallbackContext ctx)
     }
 }
 ```
+
 Es un **contador de tiempo con `Time.deltaTime`**, justo lo que entra en el examen.
 </details>
 
@@ -697,6 +734,7 @@ private void Saltar(InputAction.CallbackContext ctx)
     }
 }
 ```
+
 **Por qué `rb.linearVelocityY <= 0.01f`:** justo después de saltar, durante un frame, el rayo aún toca el suelo. Sin esta comprobación se recargarían los saltos al despegar y tendrías un salto de más.
 </details>
 
@@ -704,6 +742,7 @@ private void Saltar(InputAction.CallbackContext ctx)
 <summary><b>Solución 4: pisar la tortuga</b></summary>
 
 En `Jugador.cs`, sustituye el `OnCollisionEnter2D`:
+
 ```csharp
 private void OnCollisionEnter2D(Collision2D collision)
 {
@@ -724,6 +763,7 @@ private void OnCollisionEnter2D(Collision2D collision)
     }
 }
 ```
+
 **Si la normal te da problemas,** compara alturas: `if (transform.position.y > collision.transform.position.y + 0.5f)`, es decir, «estoy claramente por encima».
 Para que la tortuga muera de forma más visual, en lugar de `Destroy` llama a un método suyo que lance una corrutina de desvanecerse.
 </details>
@@ -732,6 +772,7 @@ Para que la tortuga muera de forma más visual, en lugar de `Destroy` llama a un
 <summary><b>Solución 5: patrulla con Topes</b></summary>
 
 🖱️ **Montaje:**
+
 1. **Create Empty** → `Tope` → **Box Collider 2D** con **Is Trigger ✔**. No le pongas sprite, o quítale el SpriteRenderer, para que sea invisible. Tag nuevo: `Tope`.
 2. Hazlo prefab y coloca uno a cada extremo del recorrido de la tortuga.
 3. La tortuga tiene **Rigidbody2D Dynamic** con **Freeze Rotation Z**, un collider **sin** trigger y el tag `Tortuga`.
@@ -772,6 +813,7 @@ public class Tortuga : MonoBehaviour
     }
 }
 ```
+
 ⚠️ Si el sprite original de la tortuga mira a la izquierda, intercambia el 0 y el 180.
 ⚠️ El trigger salta porque la tortuga tiene Rigidbody2D: el Tope no lo necesita.
 </details>
@@ -780,6 +822,7 @@ public class Tortuga : MonoBehaviour
 <summary><b>Solución 6: moneda que parpadea y desaparece</b></summary>
 
 Script nuevo `Moneda.cs`. Añádelo al **prefab** `Moneda`, que es trigger y tiene el tag `Moneda`:
+
 ```csharp
 using System.Collections;
 using UnityEngine;
@@ -808,12 +851,14 @@ public class Moneda : MonoBehaviour
     }
 }
 ```
+
 **Versión sin corrutina**, por si te piden hacerlo con contador: en `Update`, `t += Time.deltaTime;`. Si `t >= 5`, calcula el parpadeo con `sr.enabled = ((int)((t - 5) / 0.2f)) % 2 == 1;`, y si `t >= 6.2f`, `Destroy(gameObject)`. Es más difícil de leer, y por eso aquí se usa la corrutina.
 Si el jugador la coge antes, la destruye `Jugador.OnTriggerEnter2D` y la corrutina se para sola.
 </details>
 
 ### Ejercicios extra para practicar
-7. Haz que la bala destruya la tortuga y sume 50 puntos al jugador. Pista: la bala no tiene referencia al jugador. Haz que la tortuga avise, o busca al jugador con `FindFirstObjectByType<Jugador>()`.
-8. Haz que una plataforma se mueva de izquierda a derecha sin parar. Pista: Rigidbody2D **Kinematic** y `linearVelocity`, que cambie de sentido con Topes como la tortuga, o con un contador de tiempo.
-9. Haz que un objeto gire sin parar sobre sí mismo (90° por segundo) y que, al tocarlo, dé el doble de puntos.
-10. Cuenta atrás de 60 segundos y, al llegar a 0, el jugador desaparece con `Desaparecer()`. Muéstrala con `Debug.Log`, porque la UI no entra.
+
+1. Haz que la bala destruya la tortuga y sume 50 puntos al jugador. Pista: la bala no tiene referencia al jugador. Haz que la tortuga avise, o busca al jugador con `FindFirstObjectByType<Jugador>()`.
+2. Haz que una plataforma se mueva de izquierda a derecha sin parar. Pista: Rigidbody2D **Kinematic** y `linearVelocity`, que cambie de sentido con Topes como la tortuga, o con un contador de tiempo.
+3. Haz que un objeto gire sin parar sobre sí mismo (90° por segundo) y que, al tocarlo, dé el doble de puntos.
+4. Cuenta atrás de 60 segundos y, al llegar a 0, el jugador desaparece con `Desaparecer()`. Muéstrala con `Debug.Log`, porque la UI no entra.

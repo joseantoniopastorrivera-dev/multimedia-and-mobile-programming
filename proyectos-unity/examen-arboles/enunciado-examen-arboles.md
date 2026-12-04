@@ -10,7 +10,7 @@ Realizar un proyecto 2D en Unity que incluya los siguientes requisitos.
 - Importar el paquete Unity que se adjunta con el enunciado para obtener los assets iniciales necesarios.
 
 | Puntos | Requisito |
-|---|---|
+| --- | --- |
 | 0,5 | Con los sprites importados y sprites básicos creados con Unity, preparar una escena de juego organizada como la de la imagen. Usar la **z** de los objetos para posicionar los elementos en profundidad. |
 | 2 | Crear un objeto **Jugador** con la imagen `cesta.png`. Mientras se mantengan pulsadas las **flechas izquierda o derecha**, la cesta se mueve marcando la velocidad al **Rigidbody2D** con **10 unidades por segundo** en horizontal. Si no se pulsa ninguna, la cesta se para. No debe poder girarse ni moverse en vertical. |
 | 0,5 | La cesta no debe salir de la pantalla por los laterales: hay **2 objetos sólidos** que hacen de límite y no se ven. |
