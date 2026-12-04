@@ -40,7 +40,8 @@ static class Ejercicio7
             throw new InvalidOperationException("No hay datos");
         }
         int mitad = ordenados.Count / 2;
-        return ordenados.Count % 2 == 1 ? ordenados[mitad] : (ordenados[mitad - 1] + ordenados[mitad]) / 2.0;
+        // Sumamos como long: dos int grandes sumados se desbordarían y darían un número negativo
+        return ordenados.Count % 2 == 1 ? ordenados[mitad] : ((long)ordenados[mitad - 1] + ordenados[mitad]) / 2.0;
     }
 
     // Genérico: funciona con listas de cualquier tipo
@@ -52,6 +53,7 @@ static class Ejercicio7
         MenuEjercicios.Comprobar("Anita lava la tina".EsPalindromo() && !"Hola mundo".EsPalindromo(), "EsPalindromo ignora espacios y mayúsculas");
         MenuEjercicios.Comprobar("  hola   MUNDO de c# ".Capitalizar() == "Hola Mundo De C#", "Capitalizar pone mayúscula a cada palabra");
         MenuEjercicios.Comprobar(5.Entre(1, 10) && !11.Entre(1, 10), "Un literal entero también tiene el método Entre");
+        MenuEjercicios.Comprobar(new[] { int.MaxValue, int.MaxValue }.Mediana() == int.MaxValue, "La mediana de dos int.MaxValue no se desborda");
         MenuEjercicios.Comprobar(new[] { 7, 1, 3 }.Mediana() == 3 && new List<int> { 4, 1, 3, 2 }.Mediana() == 2.5, "Mediana con número impar y par de datos");
 
         bool lanzo = false;

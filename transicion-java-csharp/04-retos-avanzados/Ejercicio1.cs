@@ -33,6 +33,11 @@ class Ejercicio1
                 {
                     throw new ArgumentOutOfRangeException(nameof(value), "El límite no puede ser negativo");
                 }
+                // Con saldo -50 y límite 20, Disponible saldría negativo: el descubierto ya pasa del límite
+                if (value < -Saldo)
+                {
+                    throw new InvalidOperationException($"El descubierto actual ({-Saldo} €) supera ese límite");
+                }
                 limite = value;
             }
         }
@@ -92,6 +97,17 @@ class Ejercicio1
             rechazado = true;
         }
         MenuEjercicios.Comprobar(rechazado && cuenta.Limite == 100m, "El set rechaza un límite negativo");
+
+        rechazado = false;
+        try
+        {
+            cuenta.Limite = 20m; // El saldo es -50: el descubierto ya supera 20
+        }
+        catch (InvalidOperationException)
+        {
+            rechazado = true;
+        }
+        MenuEjercicios.Comprobar(rechazado && cuenta.Limite == 100m, "El set rechaza un límite menor que el descubierto actual");
 
         // Estas dos líneas no compilan, y ese es el objetivo de init y private set:
         // cuenta.Titular = "Luis";   // init: solo al crear el objeto
