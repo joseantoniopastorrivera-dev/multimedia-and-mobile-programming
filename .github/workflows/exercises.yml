@@ -24,6 +24,7 @@ jobs:
           - 06-matematicas-para-juegos
           - 07-patrones-de-diseno
           - 08-ficheros-y-texto
+          - 09-poo-avanzada
     defaults:
       run:
         working-directory: transicion-java-csharp/${{ matrix.project }}
