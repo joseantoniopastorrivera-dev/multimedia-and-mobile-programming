@@ -22,6 +22,7 @@ jobs:
           - 04-retos-avanzados
           - 05-colecciones-y-estructuras
           - 06-matematicas-para-juegos
+          - 07-patrones-de-diseno
     defaults:
       run:
         working-directory: transicion-java-csharp/${{ matrix.project }}
