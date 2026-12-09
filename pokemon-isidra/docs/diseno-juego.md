@@ -26,9 +26,7 @@ Mapa:
               (bloquea el paso)     (bloquea el paso)       (final)
 ```
 
-«Profe 1», «Profe 2» y «Profe 3» son posiciones en el pasillo, no personas: en cada partida el orden de los profes es **aleatorio** (sección 5).
-
-**Por decidir (grupo):** qué profe es de cada tipo.
+«Profe 1», «Profe 2» y «Profe 3» son posiciones en el pasillo, no personas: en cada partida los profes y sus tipos salen en orden **aleatorio**, así que el primero puede ser de Agua, de Planta o de Fuego (sección 5).
 
 ## 2. Bucle de juego
 
@@ -90,7 +88,7 @@ Los niveles de la tabla son los de la primera etapa de la hierba; en las siguien
 
 **Decidido:**
 
-- El orden de los profes es **aleatorio** en cada partida, pero los niveles van por posición: el primero que te encuentras lleva siempre 15 · 16 · 17, sea quien sea.
+- El orden de los profes y de sus tipos es **aleatorio** en cada partida: el primero puede ser de Agua, de Planta o de Fuego. Lo que no cambia son los niveles, que van por posición: el primero que te encuentras lleva siempre 15 · 16 · 17, sea quien sea.
 - Cada profe define qué criaturas lleva; el hueco que ocupa en el pasillo pone sus niveles.
 
 | Posición en el pasillo | Niveles del equipo |
@@ -125,7 +123,7 @@ Los niveles de la tabla son los de la primera etapa de la hierba; en las siguien
 **Decidido: experiencia y niveles.**
 
 - Cada criatura rival vencida de nivel *x* da **5·*x*** de experiencia, sea salvaje o de un profe.
-- La experiencia se **reparte a partes iguales entre todo el equipo**, debilitadas incluidas.
+- La experiencia se **reparte a partes iguales entre todo el equipo**, debilitadas incluidas. Si no sale exacta, el sobrante se lo lleva la primera criatura del equipo; si no puede (ya está en el nivel 20), la siguiente, y así.
 - Capturar no da experiencia.
 - Pasar del nivel *n* al *n+1* cuesta *n* de experiencia. Es igual para todas las especies.
 - Tope de nivel: **20**. La experiencia que sobra al llegar al tope se pierde.
@@ -139,8 +137,6 @@ Los niveles de la tabla son los de la primera etapa de la hierba; en las siguien
 
 Los niveles de las etapas son una propuesta: se validan con un simulador antes de darlos por buenos.
 
-**Por decidir (grupo):** qué se hace con el resto cuando la experiencia no se puede repartir a partes iguales (por ejemplo, 25 entre 4).
-
 ## 8. Reglas
 
 **Decidido:**
@@ -148,9 +144,10 @@ Los niveles de las etapas son una propuesta: se validan con un simulador antes d
 - Equipo de **4 criaturas como máximo**.
 - Te curas en la máquina de café, que está antes de cada profe.
 - Junto a la máquina de café está el **PC**, el almacén de criaturas:
-  - **Depositar:** pasa una criatura del equipo al PC, siempre que quede al menos 1 en el equipo.
+  - **Depositar:** pasa una criatura del equipo al PC, siempre que quede en el equipo al menos una criatura sin debilitar: no puedes salir del PC con el equipo debilitado.
   - **Retirar:** pasa una criatura del PC al equipo, siempre que el equipo tenga menos de 4.
   - Si capturas con el equipo lleno, la criatura capturada va directamente al PC.
+  - Toda criatura que llega al PC, depositada o capturada, se cura por completo.
 - Si la criatura activa se debilita, sale la siguiente; si no queda ninguna, vuelves a la última máquina de café con el equipo curado.
 
 ## 9. Arquitectura

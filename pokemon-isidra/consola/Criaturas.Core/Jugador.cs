@@ -10,11 +10,11 @@ namespace Criaturas.Core
         public List<Criatura> Equipo { get; } = new List<Criatura>();
         public List<Criatura> Almacen { get; } = new List<Criatura>();
 
-        // Del equipo al PC; en el equipo tiene que quedar al menos una.
+        // Del equipo al PC; en el equipo tiene que quedar al menos una sin debilitar.
         public bool Depositar(Criatura criatura)
         {
-            if (Equipo.Count <= 1 || !Equipo.Remove(criatura)) return false;
-            Almacen.Add(criatura);
+            if (!Equipo.Exists(c => c != criatura && !c.EstaDebilitada) || !Equipo.Remove(criatura)) return false;
+            EnviarAlPc(criatura);
             return true;
         }
 
@@ -24,6 +24,13 @@ namespace Criaturas.Core
             if (Equipo.Count >= MaxEquipo || !Almacen.Remove(criatura)) return false;
             Equipo.Add(criatura);
             return true;
+        }
+
+        // Toda criatura que llega al PC se cura por completo.
+        public void EnviarAlPc(Criatura criatura)
+        {
+            criatura.Curar();
+            Almacen.Add(criatura);
         }
     }
 }

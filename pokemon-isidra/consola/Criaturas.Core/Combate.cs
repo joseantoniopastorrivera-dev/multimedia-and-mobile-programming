@@ -63,7 +63,7 @@ namespace Criaturas.Core
                 }
                 else
                 {
-                    jugador.Almacen.Add(Salvaje);
+                    jugador.EnviarAlPc(Salvaje);
                     log.Add($"¡{Salvaje.Nombre} capturado! Tu equipo está lleno: lo envías al PC.");
                 }
             }
