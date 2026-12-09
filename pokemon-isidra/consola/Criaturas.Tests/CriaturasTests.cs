@@ -141,3 +141,90 @@ public class CombateTests
         Assert.Equal(EstadoCombate.Huida, combate.Estado);
     }
 }
+
+public class JugadorTests
+{
+    [Fact]
+    public void Depositar_PasaLaCriaturaDelEquipoAlPc()
+    {
+        var gotin = new Criatura(Catalogo.Gotin, 5);
+        var jugador = Partida.ConEquipo(new Criatura(Catalogo.Ascuin, 5), gotin);
+
+        Assert.True(jugador.Depositar(gotin));
+        Assert.Single(jugador.Equipo);
+        Assert.Contains(gotin, jugador.Almacen);
+    }
+
+    [Fact]
+    public void Depositar_LaUltimaDelEquipo_NoSePuede()
+    {
+        var ascuin = new Criatura(Catalogo.Ascuin, 5);
+        var jugador = Partida.ConEquipo(ascuin);
+
+        Assert.False(jugador.Depositar(ascuin));
+        Assert.Single(jugador.Equipo);
+        Assert.Empty(jugador.Almacen);
+    }
+
+    [Fact]
+    public void Depositar_UnaQueNoEstaEnElEquipo_NoSePuede()
+    {
+        var jugador = Partida.ConEquipo(new Criatura(Catalogo.Ascuin, 5), new Criatura(Catalogo.Gotin, 5));
+
+        Assert.False(jugador.Depositar(new Criatura(Catalogo.Brotel, 5)));
+        Assert.Equal(2, jugador.Equipo.Count);
+        Assert.Empty(jugador.Almacen);
+    }
+
+    [Fact]
+    public void Retirar_PasaLaCriaturaDelPcAlEquipo()
+    {
+        var brotel = new Criatura(Catalogo.Brotel, 5);
+        var jugador = Partida.ConEquipo(new Criatura(Catalogo.Ascuin, 5));
+        jugador.Almacen.Add(brotel);
+
+        Assert.True(jugador.Retirar(brotel));
+        Assert.Equal(2, jugador.Equipo.Count);
+        Assert.Empty(jugador.Almacen);
+    }
+
+    [Fact]
+    public void Retirar_ConElEquipoLleno_NoSePuede()
+    {
+        var brotel = new Criatura(Catalogo.Brotel, 5);
+        var jugador = EquipoLleno();
+        jugador.Almacen.Add(brotel);
+
+        Assert.False(jugador.Retirar(brotel));
+        Assert.Equal(Jugador.MaxEquipo, jugador.Equipo.Count);
+        Assert.Contains(brotel, jugador.Almacen);
+    }
+
+    [Fact]
+    public void Retirar_UnaQueNoEstaEnElPc_NoSePuede()
+    {
+        var jugador = Partida.ConEquipo(new Criatura(Catalogo.Ascuin, 5));
+
+        Assert.False(jugador.Retirar(new Criatura(Catalogo.Brotel, 5)));
+        Assert.Single(jugador.Equipo);
+    }
+
+    [Fact]
+    public void Capturar_ConElEquipoLleno_LaEnviaAlPc()
+    {
+        var jugador = EquipoLleno();
+        var salvaje = new Criatura(Catalogo.Gotin, 3);
+        var combate = new Combate(jugador, salvaje, new AzarFijo(0));
+
+        var log = combate.LanzarCapsula();
+
+        Assert.Equal(EstadoCombate.Captura, combate.Estado);
+        Assert.Equal(Jugador.MaxEquipo, jugador.Equipo.Count);
+        Assert.Contains(salvaje, jugador.Almacen);
+        Assert.Contains("¡Gotín capturado! Tu equipo está lleno: lo envías al PC.", log);
+    }
+
+    private static Jugador EquipoLleno() => Partida.ConEquipo(
+        new Criatura(Catalogo.Ascuin, 5), new Criatura(Catalogo.Gotin, 5),
+        new Criatura(Catalogo.Brotel, 5), new Criatura(Catalogo.Pelusin, 5));
+}
