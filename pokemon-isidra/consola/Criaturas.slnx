@@ -1,5 +1,0 @@
-<Solution>
-  <Project Path="Criaturas.Consola/Criaturas.Consola.csproj" />
-  <Project Path="Criaturas.Core/Criaturas.Core.csproj" />
-  <Project Path="Criaturas.Tests/Criaturas.Tests.csproj" />
-</Solution>
