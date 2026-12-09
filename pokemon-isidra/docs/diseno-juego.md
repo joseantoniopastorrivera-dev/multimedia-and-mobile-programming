@@ -53,13 +53,17 @@ Mapa:
 
 ## 4. Tipos y tabla de eficacia
 
-**Por decidir (grupo):** cuántos tipos hay, cómo se llaman (¿por asignaturas?, ¿por departamentos?) y quién gana a quién.
+**Decidido:** tres tipos en triángulo, **Fuego**, **Agua** y **Planta**: Fuego gana a Planta, Planta gana a Agua y Agua gana a Fuego.
 
-*Provisional en el código* (`Tipos.cs`): Normal, Fuego, Agua y Planta en triángulo, con x2 (muy eficaz), x0,5 (poco eficaz) y x1 (neutro).
+| Ataque \ Defensor | Fuego | Agua | Planta |
+| --- | --- | --- | --- |
+| Fuego | x0,5 | x0,5 | x2 |
+| Agua | x2 | x0,5 | x0,5 |
+| Planta | x0,5 | x2 | x0,5 |
 
-| Ataque \ Defensor | ... | ... |
-| --- | --- | --- |
-| ... | | |
+*Provisional en el código* (`Tipos.cs`): los multiplicadores x2 (muy eficaz) y x0,5 (poco eficaz, también contra el mismo tipo), y un cuarto tipo, Normal, neutro (x1) contra todos.
+
+**Por decidir (grupo):** si se queda el tipo Normal (la propuesta de especies de la sección 5 incluye 1-2 de tipo Normal).
 
 ## 5. Personajes / criaturas
 
