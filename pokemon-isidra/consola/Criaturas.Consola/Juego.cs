@@ -19,7 +19,7 @@ public class Juego(Random azar)
         ################
         """"""".Split('\n', StringSplitOptions.TrimEntries);
 
-    private readonly List<Criatura> equipo = [];
+    private readonly Jugador jugador = new();
     private int x = 2, y = 1;
     private string aviso = "";   // se muestra debajo del mapa; si se imprimiera antes, Console.Clear lo borraría
 
@@ -62,8 +62,8 @@ public class Juego(Random azar)
         int opcion = LeerOpcion(Catalogo.Iniciales.Length);
         if (opcion < 0) return false;
 
-        equipo.Add(new Criatura(Catalogo.Iniciales[opcion], 5));
-        Console.WriteLine($"¡{equipo[0].Nombre} se une a ti!");
+        jugador.Equipo.Add(new Criatura(Catalogo.Iniciales[opcion], 5));
+        Console.WriteLine($"¡{jugador.Equipo[0].Nombre} se une a ti!");
         return true;
     }
 
@@ -85,7 +85,7 @@ public class Juego(Random azar)
     private bool Combatir()
     {
         Especie especie = Catalogo.Salvajes[azar.Next(Catalogo.Salvajes.Length)];
-        var combate = new Combate(equipo, new Criatura(especie, azar.Next(3, 6)), azar);
+        var combate = new Combate(jugador, new Criatura(especie, azar.Next(3, 6)), azar);
         Console.WriteLine($"\n¡Un {especie.Nombre} salvaje aparece en la hierba!");
 
         while (combate.Estado == EstadoCombate.EnCurso)
@@ -123,7 +123,7 @@ public class Juego(Random azar)
         return true;
     }
 
-    private void Curar() => equipo.ForEach(c => c.Curar());
+    private void Curar() => jugador.Equipo.ForEach(c => c.Curar());
 
     private void Dibujar()
     {
@@ -142,7 +142,7 @@ public class Juego(Random azar)
     private void MostrarEquipo()
     {
         Console.WriteLine("Tu equipo:");
-        equipo.ForEach(c => Console.WriteLine($"  {c}  {Barra(c)}"));
+        jugador.Equipo.ForEach(c => Console.WriteLine($"  {c}  {Barra(c)}"));
         Pausa();
     }
 

@@ -159,7 +159,7 @@ Esto sí está decidido: es lo técnico, no el diseño del juego.
 
 ```text
  Criaturas.Core (netstandard2.1, C# 9)    <-- lógica pura, sin Console ni Unity
-   Tipo, TablaTipos, Ataque, Especie, Criatura, Catalogo, Formulas, Combate
+   Tipo, TablaTipos, Ataque, Especie, Criatura, Catalogo, Formulas, Jugador, Combate
         ^                    ^                      ^
         |                    |                      |
  Criaturas.Consola     Criaturas.Tests         (fase 2) Unity: los mismos .cs

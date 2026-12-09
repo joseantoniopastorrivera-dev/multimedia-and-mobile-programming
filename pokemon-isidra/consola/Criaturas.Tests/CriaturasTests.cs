@@ -8,6 +8,17 @@ internal class AzarFijo(double valor) : Random
     public override double NextDouble() => valor;
 }
 
+// Crea un jugador con estas criaturas en el equipo.
+internal static class Partida
+{
+    public static Jugador ConEquipo(params Criatura[] criaturas)
+    {
+        var jugador = new Jugador();
+        jugador.Equipo.AddRange(criaturas);
+        return jugador;
+    }
+}
+
 public class TablaTiposTests
 {
     [Theory]
@@ -62,8 +73,8 @@ public class CombateTests
     [Fact]
     public void LaMasRapidaAtacaPrimero_YLaIaEligeSuMejorAtaque()
     {
-        var equipo = new List<Criatura> { new(Catalogo.Musgon, 5) };    // velocidad 11
-        var combate = new Combate(equipo, new Criatura(Catalogo.Pelusin, 5), new AzarFijo(0)); // velocidad 19
+        var jugador = Partida.ConEquipo(new Criatura(Catalogo.Musgon, 5));    // velocidad 11
+        var combate = new Combate(jugador, new Criatura(Catalogo.Pelusin, 5), new AzarFijo(0)); // velocidad 19
 
         var log = combate.UsarAtaque(0);
 
@@ -73,33 +84,33 @@ public class CombateTests
     [Fact]
     public void Capsula_ConSuerte_CapturaYAnadeAlEquipo()
     {
-        var equipo = new List<Criatura> { new(Catalogo.Ascuin, 5) };
-        var combate = new Combate(equipo, new Criatura(Catalogo.Gotin, 3), new AzarFijo(0));
+        var jugador = Partida.ConEquipo(new Criatura(Catalogo.Ascuin, 5));
+        var combate = new Combate(jugador, new Criatura(Catalogo.Gotin, 3), new AzarFijo(0));
 
         combate.LanzarCapsula();
 
         Assert.Equal(EstadoCombate.Captura, combate.Estado);
-        Assert.Equal(2, equipo.Count);
+        Assert.Equal(2, jugador.Equipo.Count);
     }
 
     [Fact]
     public void Capsula_FallaConVidaLlena_YElSalvajeContraataca()
     {
-        var equipo = new List<Criatura> { new(Catalogo.Ascuin, 5) };
-        var combate = new Combate(equipo, new Criatura(Catalogo.Gotin, 3), new AzarFijo(0.99));
+        var jugador = Partida.ConEquipo(new Criatura(Catalogo.Ascuin, 5));
+        var combate = new Combate(jugador, new Criatura(Catalogo.Gotin, 3), new AzarFijo(0.99));
 
         var log = combate.LanzarCapsula();
 
         Assert.Equal(EstadoCombate.EnCurso, combate.Estado);
         Assert.Contains("Gotín salvaje usa Salpicón.", log);
-        Assert.Single(equipo);
+        Assert.Single(jugador.Equipo);
     }
 
     [Fact]
     public void SiSeDebilitaLaActiva_SaleLaSiguiente_YNoAtacaEseTurno()
     {
-        var equipo = new List<Criatura> { new(Catalogo.Brotel, 1), new(Catalogo.Gotin, 5) };
-        var combate = new Combate(equipo, new Criatura(Catalogo.Llamaron, 20), new AzarFijo(0));
+        var jugador = Partida.ConEquipo(new Criatura(Catalogo.Brotel, 1), new Criatura(Catalogo.Gotin, 5));
+        var combate = new Combate(jugador, new Criatura(Catalogo.Llamaron, 20), new AzarFijo(0));
 
         var log = combate.UsarAtaque(0);
 
@@ -111,8 +122,8 @@ public class CombateTests
     [Fact]
     public void SinCriaturasEnPie_Derrota()
     {
-        var equipo = new List<Criatura> { new(Catalogo.Brotel, 1) };
-        var combate = new Combate(equipo, new Criatura(Catalogo.Llamaron, 20), new AzarFijo(0));
+        var jugador = Partida.ConEquipo(new Criatura(Catalogo.Brotel, 1));
+        var combate = new Combate(jugador, new Criatura(Catalogo.Llamaron, 20), new AzarFijo(0));
 
         combate.UsarAtaque(0);
 
@@ -122,8 +133,8 @@ public class CombateTests
     [Fact]
     public void Huir_SiEresMasRapido_SiempreFunciona()
     {
-        var equipo = new List<Criatura> { new(Catalogo.Pelusin, 5) };
-        var combate = new Combate(equipo, new Criatura(Catalogo.Musgon, 5), new AzarFijo(0.99));
+        var jugador = Partida.ConEquipo(new Criatura(Catalogo.Pelusin, 5));
+        var combate = new Combate(jugador, new Criatura(Catalogo.Musgon, 5), new AzarFijo(0.99));
 
         combate.Huir();
 
