@@ -224,6 +224,42 @@ public class JugadorTests
         Assert.Contains("¡Gotín capturado! Tu equipo está lleno: lo envías al PC.", log);
     }
 
+    [Fact]
+    public void Depositar_LaUnicaSinDebilitar_NoSePuede()
+    {
+        var debilitada = new Criatura(Catalogo.Gotin, 5);
+        debilitada.RecibirDano(debilitada.VidaMax);
+        var sana = new Criatura(Catalogo.Ascuin, 5);
+        var jugador = Partida.ConEquipo(debilitada, sana);
+
+        Assert.False(jugador.Depositar(sana));
+        Assert.Equal(2, jugador.Equipo.Count);
+        Assert.Empty(jugador.Almacen);
+    }
+
+    [Fact]
+    public void Depositar_UnaDebilitada_LlegaAlPcCurada()
+    {
+        var debilitada = new Criatura(Catalogo.Gotin, 5);
+        debilitada.RecibirDano(debilitada.VidaMax);
+        var jugador = Partida.ConEquipo(new Criatura(Catalogo.Ascuin, 5), debilitada);
+
+        Assert.True(jugador.Depositar(debilitada));
+        Assert.Equal(debilitada.VidaMax, debilitada.Vida);
+    }
+
+    [Fact]
+    public void Capturar_ConElEquipoLleno_LlegaAlPcCurada()
+    {
+        var salvaje = new Criatura(Catalogo.Gotin, 3);
+        salvaje.RecibirDano(10);
+        var combate = new Combate(EquipoLleno(), salvaje, new AzarFijo(0));
+
+        combate.LanzarCapsula();
+
+        Assert.Equal(salvaje.VidaMax, salvaje.Vida);
+    }
+
     private static Jugador EquipoLleno() => Partida.ConEquipo(
         new Criatura(Catalogo.Ascuin, 5), new Criatura(Catalogo.Gotin, 5),
         new Criatura(Catalogo.Brotel, 5), new Criatura(Catalogo.Pelusin, 5));
