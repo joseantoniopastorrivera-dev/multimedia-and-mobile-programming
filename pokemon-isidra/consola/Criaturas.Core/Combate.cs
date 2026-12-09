@@ -15,21 +15,19 @@ namespace Criaturas.Core
     // Un combate contra una criatura salvaje. No pinta nada: cada acción devuelve los mensajes del turno.
     public class Combate
     {
-        public const int MaxEquipo = 6;
-
-        private readonly List<Criatura> equipo;
+        private readonly Jugador jugador;
         private readonly Random azar;
 
         public Criatura Activa { get; private set; }
         public Criatura Salvaje { get; }
         public EstadoCombate Estado { get; private set; } = EstadoCombate.EnCurso;
 
-        public Combate(List<Criatura> equipo, Criatura salvaje, Random azar)
+        public Combate(Jugador jugador, Criatura salvaje, Random azar)
         {
-            this.equipo = equipo;
+            this.jugador = jugador;
             this.azar = azar;
             Salvaje = salvaje;
-            Activa = equipo.Find(c => !c.EstaDebilitada);
+            Activa = jugador.Equipo.Find(c => !c.EstaDebilitada);
         }
 
         public List<string> UsarAtaque(int indice)
@@ -58,14 +56,15 @@ namespace Criaturas.Core
             if (azar.NextDouble() < Formulas.ProbabilidadCaptura(Salvaje))
             {
                 Estado = EstadoCombate.Captura;
-                if (equipo.Count < MaxEquipo)
+                if (jugador.Equipo.Count < Jugador.MaxEquipo)
                 {
-                    equipo.Add(Salvaje);
+                    jugador.Equipo.Add(Salvaje);
                     log.Add($"¡{Salvaje.Nombre} capturado! Se une a tu equipo.");
                 }
                 else
                 {
-                    log.Add($"¡{Salvaje.Nombre} capturado! Pero tu equipo está lleno y lo liberas.");
+                    jugador.Almacen.Add(Salvaje);
+                    log.Add($"¡{Salvaje.Nombre} capturado! Tu equipo está lleno: lo envías al PC.");
                 }
             }
             else
@@ -130,7 +129,7 @@ namespace Criaturas.Core
                 return;
             }
 
-            Criatura siguiente = equipo.Find(c => !c.EstaDebilitada);
+            Criatura siguiente = jugador.Equipo.Find(c => !c.EstaDebilitada);
             if (siguiente == null)
             {
                 Estado = EstadoCombate.Derrota;

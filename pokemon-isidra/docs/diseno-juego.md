@@ -6,18 +6,43 @@ Juego de captura por turnos para PMDM, ambientado en el IES Isidra de Guzmán, c
 
 ## 1. Idea y ambientación
 
-**Por decidir (grupo):** qué zonas del instituto son el mapa (pasillos, aulas, patio…), qué es la «hierba alta» (¿pasillos en hora de cambio?), qué es el «centro de curación» (¿cafetería?) y qué se captura (¿profes?, ¿criaturas del instituto?).
+**Decidido:**
+
+- Mini juego de captura al estilo de la tercera generación: triángulo de iniciales Fuego, Agua y Planta. Las criaturas son originales, diseñadas y dibujadas por el grupo (no se usan Pokémon reales).
+- Los profes son **entrenadores**. Son tres: uno de Fuego, otro de Agua y otro de Planta.
+- En la hierba se capturan criaturas salvajes.
+- El punto de curación es una **máquina de café**. Al lado tiene un **PC**, el almacén de criaturas (reglas en la sección 8).
+
+Mapa:
+
+```text
+ +----------------------+
+ |  SALA DE INICIO      |   <-- apareces aquí (no tiene por qué ser cubierta)
+ |  """" hierba """"    |   <-- capturas y entrenas
+ +----------+-----------+
+            |
+  ===== PASILLO ==================================================
+   [café] --> Profe 1 --> [café] --> Profe 2 --> [café] --> Profe 3 --> FIN
+              (bloquea el paso)     (bloquea el paso)       (final)
+```
+
+«Profe 1», «Profe 2» y «Profe 3» son posiciones en el pasillo, no personas: en cada partida el orden de los profes es **aleatorio** (sección 5).
+
+**Por decidir (grupo):** qué profe es de cada tipo.
 
 ## 2. Bucle de juego
 
-Esto sí está decidido: es el alcance elegido para la primera versión (mapa, combate y captura).
+**Decidido:**
 
 ```text
- Mapa --(zona de encuentros)--> Combate --(victoria / huida / captura)--> Mapa
-   ^                               |
-   +----(derrota: vuelves al ------+
-         punto de curación)
+ Hierba --(encuentro)--> Combate salvaje --(victoria / huida / captura)--> Hierba
+ Pasillo --(llegas a un profe)--> Combate de entrenador --(victoria)--> se abre el paso
+ Derrota --> vuelves a la última máquina de café, con el equipo curado
+ Vencer al profe 3 --> fin del juego
 ```
+
+- A las criaturas de un profe no se las puede capturar ni se puede huir de su combate.
+- Un profe vencido no vuelve a retarte.
 
 ## 3. Fases
 
@@ -25,7 +50,8 @@ Esto sí está decidido: es el alcance elegido para la primera versión (mapa, c
 | --- | --- | --- |
 | 1 | `Core` (lógica en C# puro), tests y versión de consola para probarla | Hecha con valores provisionales |
 | 2 | Unity 2D: Tilemap del instituto, escena de combate y sprites del grupo, reutilizando `Core` | Pendiente |
-| 3 | Niveles y experiencia, guardado, rival... | Por decidir (grupo) |
+| 1b | `Core`: equipo máximo de 4 y PC, experiencia y tope de nivel, entrenadores y hierba por etapas | Pendiente (diseño decidido, secciones 5, 7 y 8) |
+| 3 | Guardado y extras | Por decidir (grupo) |
 
 ## 4. Tipos y tabla de eficacia
 
@@ -46,6 +72,34 @@ Esto sí está decidido: es el alcance elegido para la primera versión (mapa, c
 | ... | | | | | | | |
 
 *Provisional en el código* (`Catalogo.cs`): 6 criaturas de ejemplo (Ascuín, Gotín, Brotel, Pelusín, Llamarón y Musgón).
+
+**Decidido: presupuesto de estadísticas** (suma de vida, ataque, defensa y velocidad base), para que nada de la hierba supere a lo mejor de los profes:
+
+| Categoría | Suma base | Probabilidad en la hierba | Nivel en la hierba |
+| --- | --- | --- | --- |
+| Común | ~50-55 | 60 % | 3-4 |
+| Poco común | ~56-62 | 30 % | 3-4 |
+| Rara | ~63-66 | 10 % | 3-5 |
+| As de un profe | ~68-72 | No sale en la hierba | La del profe |
+
+Los niveles de la tabla son los de la primera etapa de la hierba; en las siguientes la hierba sube de nivel (sección 7).
+
+**Por decidir (grupo):** unas 8 especies (3 iniciales, 1-2 más por tipo y 1-2 de tipo Normal), sus nombres, estadísticas y sprites, y el nivel de la inicial.
+
+### Entrenadores (profes)
+
+**Decidido:**
+
+- El orden de los profes es **aleatorio** en cada partida, pero los niveles van por posición: el primero que te encuentras lleva siempre 15 · 16 · 17, sea quien sea.
+- Cada profe define qué criaturas lleva; el hueco que ocupa en el pasillo pone sus niveles.
+
+| Posición en el pasillo | Niveles del equipo |
+| --- | --- |
+| 1.º profe | 15 · 16 · 17 |
+| 2.º profe | 17 · 18 · 19 |
+| 3.º profe (final) | 18 · 19 · 20 |
+
+**Por decidir (grupo):** sus criaturas. Propuesta pendiente de aprobar: 2 de su tipo y 1 de otro, para que una sola criatura del tipo contrario no barra al profe entero.
 
 ## 6. Ataques
 
@@ -68,9 +122,36 @@ Esto sí está decidido: es el alcance elegido para la primera versión (mapa, c
 - **Huir:** siempre si eres igual de rápido o más; si no, 50 %.
 - **IA rival:** elige el ataque con más `potencia · eficacia`.
 
+**Decidido: experiencia y niveles.**
+
+- Cada criatura rival vencida de nivel *x* da **5·*x*** de experiencia, sea salvaje o de un profe.
+- La experiencia se **reparte a partes iguales entre todo el equipo**, debilitadas incluidas.
+- Capturar no da experiencia.
+- Pasar del nivel *n* al *n+1* cuesta *n* de experiencia. Es igual para todas las especies.
+- Tope de nivel: **20**. La experiencia que sobra al llegar al tope se pierde.
+- La hierba sube de nivel por etapas:
+
+| Etapa | Nivel en la hierba |
+| --- | --- |
+| Al empezar | 3-5 |
+| Tras vencer al 1.º profe | 8-10 |
+| Tras vencer al 2.º profe | 12-14 |
+
+Los niveles de las etapas son una propuesta: se validan con un simulador antes de darlos por buenos.
+
+**Por decidir (grupo):** qué se hace con el resto cuando la experiencia no se puede repartir a partes iguales (por ejemplo, 25 entre 4).
+
 ## 8. Reglas
 
-**Por decidir (grupo).** *Provisionales*: equipo de 6 como máximo; si la criatura activa se debilita sale la siguiente; si no queda ninguna, vuelves al punto de curación con el equipo curado.
+**Decidido:**
+
+- Equipo de **4 criaturas como máximo**.
+- Te curas en la máquina de café, que está antes de cada profe.
+- Junto a la máquina de café está el **PC**, el almacén de criaturas:
+  - **Depositar:** pasa una criatura del equipo al PC, siempre que quede al menos 1 en el equipo.
+  - **Retirar:** pasa una criatura del PC al equipo, siempre que el equipo tenga menos de 4.
+  - Si capturas con el equipo lleno, la criatura capturada va directamente al PC.
+- Si la criatura activa se debilita, sale la siguiente; si no queda ninguna, vuelves a la última máquina de café con el equipo curado.
 
 ## 9. Arquitectura
 
@@ -78,7 +159,7 @@ Esto sí está decidido: es lo técnico, no el diseño del juego.
 
 ```text
  Criaturas.Core (netstandard2.1, C# 9)    <-- lógica pura, sin Console ni Unity
-   Tipo, TablaTipos, Ataque, Especie, Criatura, Catalogo, Formulas, Combate
+   Tipo, TablaTipos, Ataque, Especie, Criatura, Catalogo, Formulas, Jugador, Combate
         ^                    ^                      ^
         |                    |                      |
  Criaturas.Consola     Criaturas.Tests         (fase 2) Unity: los mismos .cs
