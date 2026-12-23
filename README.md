@@ -4,7 +4,7 @@
 
 <p align="center"><b>Coursework for Multimedia and Mobile Programming (PMDM): from Java to C#, console logic and Unity.</b></p>
 
-2nd year of DAM (Multiplatform Application Development), IES Isidra de Guzmán. The repository follows the practice blocks and contents of the course.
+2nd year of DAM (Multiplatform Application Development), IES Isidra de Guzmán.
 
 ```text
 +------------------------+     +------------------+     +------------------+
