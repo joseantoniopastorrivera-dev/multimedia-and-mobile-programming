@@ -1,6 +1,6 @@
 # Guía paso a paso del examen de Unity (PMDM)
 
-> **Para qué sirve:** llevarla impresa al examen y seguirla **en orden**, del enunciado a la entrega. Todo lo de la interfaz va clic a clic, y todo el código está completo para copiar.
+> **Para qué sirve:** llevarla impresa al examen y seguirla **en orden**, del enunciado a la entrega. La interfaz va clic a clic y el código está completo para copiar.
 > **Se complementa con** `apuntes-examen-unity.pdf` (la chuleta), que tiene las tablas de teoría y las 6 mejoras de Plataformas resueltas.
 >
 > Unity 6 (6000.0.83f1) · plantilla **Universal 2D** · 3 horas · solo dan imágenes · entrega: `Assets/` con `Images`, `Prefabs`, `Scenes` y `Scripts`.
@@ -66,9 +66,9 @@ Cada vez que la guía dice **«Add Component → X»**:
 
 ### Arrastrar
 
-- **Arrastrar** algo de **Project** a la **Hierarchy** o a la **Scene** lo pone en la escena.
-- **Arrastrar** algo de la **Hierarchy** a la carpeta `Prefabs` lo convierte en **prefab** (se pone azul).
-- **Arrastrar** algo de **Project** a un **hueco del Inspector** rellena una variable de script.
+- De **Project** a la **Hierarchy** o a la **Scene**: pone el objeto en la escena.
+- De la **Hierarchy** a la carpeta `Prefabs`: lo convierte en **prefab** (se pone azul).
+- De **Project** a un **hueco del Inspector**: rellena una variable de script.
 
 ⚠️ **Nunca cambies nada en Play** (el botón ▶ en azul): al parar, se pierde todo.
 

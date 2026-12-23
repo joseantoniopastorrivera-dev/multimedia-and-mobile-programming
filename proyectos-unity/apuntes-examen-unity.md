@@ -1,6 +1,6 @@
 # Chuleta para el examen de Unity (PMDM, 1ª evaluación)
 
-> **Cómo usarla:** está ordenada en el orden en que harás las cosas en el examen. Cada bloque tiene los **pasos de interfaz** (🖱️), el **código** (con comentarios línea a línea) y los **fallos típicos** (⚠️). El código sigue el estilo del profe: el proyecto Plataformas, con `InputActionReference`, `eulerAngles`, `linearVelocity`, Raycast al suelo y corrutinas.
+> **Cómo usarla:** sigue el orden en que harás las cosas en el examen. Cada bloque tiene los **pasos de interfaz** (🖱️), el **código** (con comentarios línea a línea) y los **fallos típicos** (⚠️). El código sigue el estilo del profe: el proyecto Plataformas, con `InputActionReference`, `eulerAngles`, `linearVelocity`, Raycast al suelo y corrutinas.
 >
 > Unity 6 (6000.0.83f1) · plantilla **Universal 2D** · 3 horas · el profe da solo las imágenes · se entrega `Assets/` con `Images/`, `Prefabs/`, `Scenes/` y `Scripts/`.
 
@@ -138,7 +138,7 @@ public class MovimientoRapido : MonoBehaviour
 4. Pulsa el **+** de `Mover` → **Add Positive/Negative Binding**. En *negative*, pulsa **Listen** y luego la tecla **A**; en *positive*, la tecla **D**.
 5. **Actions → +** → `Saltar`: **Action Type = Button**. Añade un binding con **W** y otro con **Space**.
 6. **Actions → +** → `Disparar`: **Action Type = Button**, con la tecla que quieras.
-7. Pulsa **Save Asset** (o marca *Auto-Save*). Si no guardas, no existe.
+7. Pulsa **Save Asset** (o marca *Auto-Save*). Si no guardas, los cambios no se aplican.
 
 🖱️ **Conectar las acciones al script:**
 
@@ -705,7 +705,7 @@ private void Saltar(InputAction.CallbackContext ctx)
 }
 ```
 
-Es un **contador de tiempo con `Time.deltaTime`**, justo lo que entra en el examen.
+Es un **contador de tiempo con `Time.deltaTime`**, que entra en el examen.
 </details>
 
 <details>
