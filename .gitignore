@@ -18,3 +18,13 @@ proyectos-unity/examen-arboles/*.unitypackage
 
 # Proyecto Unity de práctica para el examen: lleva Library/ y un sprite con copyright
 practica-examen-1/
+
+# Proyecto Unity de animaciones: fuente con todos los derechos reservados y sprites sin licencia conocida, solo en local
+03_12_2026_Animaciones/Assets/Fonts/
+03_12_2026_Animaciones/Assets/Fonts.meta
+03_12_2026_Animaciones/Assets/**/*.png
+03_12_2026_Animaciones/Assets/**/*.png.meta
+
+# Ficheros de proyecto que Unity regenera
+03_12_2026_Animaciones/*.csproj
+03_12_2026_Animaciones/*.slnx
